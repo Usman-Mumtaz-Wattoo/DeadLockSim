@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeadlockLab — Operating Systems Deadlock Detection Simulator</title>
+
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=2.5">
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico?v=2.5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css?v=2.4">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Executive Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-header">
+            <a class="brand" href="#overview" data-nav="overview">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                        <circle cx="7" cy="7" r="3.2"/>
+                        <rect x="14" y="4" width="6" height="6" rx="1"/>
+                        <rect x="4" y="14" width="6" height="6" rx="1"/>
+                        <circle cx="17" cy="17" r="3.2"/>
+                        <path d="M10.2 7H14M17 10v3.8M13.8 17H10M7 14v-3.8"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Deadlock<span>Lab</span></span>
+                    <span class="brand-subtitle">OS DETECTION SIMULATOR</span>
+                </div>
+            </a>
+            <button type="button" class="icon-btn sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar navigation" title="Collapse / Expand Menu">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-scroll">
+            <div class="nav-group">
+                <div class="nav-group-label">COMMAND &amp; TELEMETRY</div>
+                <nav class="nav-list">
+                    <a class="nav-item active" href="#overview" data-nav="overview" title="Executive Overview">
+                        <i data-lucide="layout-grid"></i>
+                        <span>Executive Overview</span>
+                    </a>
+                    <a class="nav-item" href="#rag" data-nav="rag" title="RAG Visualizer">
+                        <i data-lucide="share-2"></i>
+                        <span>RAG Visualizer</span>
+                        <span class="nav-badge" id="nav-badge-edges">0</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">SYSTEM TOPOLOGY</div>
+                <nav class="nav-list">
+                    <a class="nav-item" href="#processes" data-nav="processes" title="Process Manager">
+                        <i data-lucide="cpu"></i>
+                        <span>Process Manager</span>
+                        <span class="nav-badge" id="nav-badge-processes">0</span>
+                    </a>
+                    <a class="nav-item" href="#resources" data-nav="resources" title="Resource Manager">
+                        <i data-lucide="layers"></i>
+                        <span>Resource Manager</span>
+                        <span class="nav-badge" id="nav-badge-resources">0</span>
+                    </a>
+                    <a class="nav-item" href="#studio" data-nav="studio" title="Simulation Studio">
+                        <i data-lucide="sliders-horizontal"></i>
+                        <span>Simulation Studio</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">ALGORITHMIC LABS</div>
+                <nav class="nav-list">
+                    <a class="nav-item" href="#analysis" data-nav="analysis" title="Deadlock Analysis">
+                        <i data-lucide="scan-search"></i>
+                        <span>Deadlock Analysis</span>
+                        <span class="nav-dot" id="nav-dot-deadlock" hidden></span>
+                    </a>
+                    <a class="nav-item" href="#recovery" data-nav="recovery" title="Recovery Center">
+                        <i data-lucide="life-buoy"></i>
+                        <span>Recovery Center</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">OPERATIONS &amp; KNOWLEDGE</div>
+                <nav class="nav-list">
+                    <a class="nav-item" href="#events" data-nav="events" title="Event History">
+                        <i data-lucide="activity"></i>
+                        <span>Event History</span>
+                        <span class="nav-badge" id="nav-badge-events">0</span>
+                    </a>
+                    <a class="nav-item" href="#scenarios" data-nav="scenarios" title="Scenario Library">
+                        <i data-lucide="folder-kanban"></i>
+                        <span>Scenario Library</span>
+                    </a>
+                    <a class="nav-item" href="#learning" data-nav="learning" title="Learning Center">
+                        <i data-lucide="book-open"></i>
+                        <span>Learning Center</span>
+                    </a>
+                    <a class="nav-item" href="#reports" data-nav="reports" title="Reports & Analytics">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Reports &amp; Analytics</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a class="nav-item" href="#settings" data-nav="settings" title="Settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+            <div class="engine-card">
+                <div class="engine-card-row">
+                    <span class="status-led online" id="sidebar-engine-led"></span>
+                    <span class="engine-card-title" id="sidebar-engine-status">PYTHON ENGINE ONLINE</span>
+                </div>
+                <div class="engine-card-meta" id="sidebar-engine-meta">DeadlockLab · v2.0.0</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="breadcrumb" aria-label="Breadcrumb">
+                    <span class="breadcrumb-root">DeadlockLab</span>
+                    <span class="breadcrumb-sep">/</span>
+                    <span class="breadcrumb-group" id="breadcrumb-group">Command &amp; Telemetry</span>
+                    <span class="breadcrumb-sep">/</span>
+                    <span class="breadcrumb-current" id="breadcrumb-current">Executive Overview</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="history-controls" role="group" aria-label="State Undo and Redo">
+                    <button type="button" class="icon-btn" id="global-undo-btn" title="Undo State Change (Ctrl+Z)" disabled>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-btn" id="global-redo-btn" title="Redo State Change (Ctrl+Y)" disabled>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button type="button" class="status-pill state-idle" id="global-state-pill" title="Click to inspect Deadlock Analysis">
+                    <span class="status-pill-dot"></span>
+                    <span id="global-state-label">SYSTEM IDLE</span>
+                </button>
+
+                <button type="button" class="btn btn-secondary btn-sm" id="topbar-scenarios-btn">
+                    <i data-lucide="folder-open"></i>
+                    <span>Presets</span>
+                </button>
+
+                <button type="button" class="btn btn-secondary btn-sm theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme" title="Switch Dark / Light Theme">
+                    <svg id="theme-icon-sun" viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="theme-icon-moon" viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    <span id="theme-toggle-label">Light</span>
+                </button>
+
+                <button type="button" class="btn btn-gold btn-sm" id="topbar-detect-btn">
+                    <i data-lucide="play"></i>
+                    <span>Run Detection</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-canvas" id="main-canvas">
+
+            <!-- ==========================================================
+                 MODULE 1: EXECUTIVE OVERVIEW
+            =========================================================== -->
+            <section class="module-view active" id="view-overview" data-module="overview">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">REAL-TIME TELEMETRY</div>
+                        <h1>Executive Overview</h1>
+                        <p class="view-subtitle">Live operating system resource allocation posture, contention metrics, and algorithmic state diagnostics.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary" data-goto="scenarios">
+                            <i data-lucide="sparkles"></i>
+                            <span>Load Demo Scenario</span>
+                        </button>
+                        <button type="button" class="btn btn-gold" data-goto="studio">
+                            <i data-lucide="sliders-horizontal"></i>
+                            <span>Open Simulation Studio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary KPI Strip (7 Real Metrics) -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>TOTAL PROCESSES</span>
+                            <i data-lucide="cpu"></i>
+                        </div>
+                        <div class="kpi-value mono" id="kpi-processes">0</div>
+                        <div class="kpi-meta" id="kpi-processes-meta">0 active · 0 waiting</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>RESOURCE TYPES</span>
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <div class="kpi-value mono" id="kpi-resources">0</div>
+                        <div class="kpi-meta" id="kpi-resources-meta">0 total instances</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>ALLOCATED INSTANCES</span>
+                            <i data-lucide="lock"></i>
+                        </div>
+                        <div class="kpi-value mono" id="kpi-allocated">0</div>
+                        <div class="kpi-meta" id="kpi-allocated-meta">Currently held by processes</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>AVAILABLE INSTANCES</span>
+                            <i data-lucide="unlock"></i>
+                        </div>
+                        <div class="kpi-value mono" id="kpi-available">0</div>
+                        <div class="kpi-meta" id="kpi-available-meta">Free in OS pool</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>SYSTEM UTILIZATION</span>
+                            <i data-lucide="gauge"></i>
+                        </div>
+                        <div class="kpi-value mono" id="kpi-utilization">0.0%</div>
+                        <div class="kpi-bar-track">
+                            <div class="kpi-bar-fill" id="kpi-utilization-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>SYSTEM STATE</span>
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div class="kpi-value kpi-state" id="kpi-system-state">IDLE</div>
+                        <div class="kpi-meta" id="kpi-system-state-meta">0 pending requests</div>
+                    </div>
+
+                    <div class="kpi-card kpi-card-wide">
+                        <div class="kpi-header">
+                            <span>DEADLOCK STATUS</span>
+                            <i data-lucide="shield-alert"></i>
+                        </div>
+                        <div class="kpi-status-row">
+                            <div>
+                                <div class="kpi-value kpi-deadlock" id="kpi-deadlock-status">NO DEADLOCK</div>
+                                <div class="kpi-meta" id="kpi-deadlock-meta">Verified by Work/Finish detection engine</div>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" data-goto="analysis">
+                                <span>Inspect Matrices</span>
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytical Charts Row -->
+                <div class="grid-two-col">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Resource Utilization &amp; Demand</h2>
+                                <p class="panel-subtitle">Allocated vs. available capacity and pending request pressure per resource</p>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-xs" data-goto="resources">Manage</button>
+                        </div>
+                        <div class="chart-container" id="overview-resource-chart"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Process Activity &amp; Dependency Footprint</h2>
+                                <p class="panel-subtitle">Held resource instances vs. outstanding requests by process</p>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-xs" data-goto="processes">Manage</button>
+                        </div>
+                        <div class="chart-container" id="overview-process-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Topology Snapshot & Recent Events Row -->
+                <div class="grid-asymmetric">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Live Topology Summary</h2>
+                                <p class="panel-subtitle">Active resource allocation and request dependencies</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-xs" data-goto="rag">
+                                <i data-lucide="maximize-2"></i>
+                                <span>Full RAG Visualizer</span>
+                            </button>
+                        </div>
+                        <div class="overview-topology-box" id="overview-topology-preview"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Recent System Events</h2>
+                                <p class="panel-subtitle">Chronological audit trail of state mutations</p>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-xs" data-goto="events">View All</button>
+                        </div>
+                        <div class="compact-event-list" id="overview-recent-events"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 2: ADVANCED RAG VISUALIZER
+            =========================================================== -->
+            <section class="module-view" id="view-rag" data-module="rag">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">BIPARTITE DIRECTED GRAPH</div>
+                        <h1>Resource Allocation Graph Visualizer</h1>
+                        <p class="view-subtitle">Interactive node-link representation of Processes (circles), Resources (chambers), Request edges (P → R), and Allocation edges (R → P).</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="rag-export-png-btn">
+                            <i data-lucide="image"></i>
+                            <span>Export PNG</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="rag-export-svg-btn">
+                            <i data-lucide="file-code-2"></i>
+                            <span>Export SVG</span>
+                        </button>
+                        <button type="button" class="btn btn-gold btn-sm" data-goto="studio">
+                            <i data-lucide="plus"></i>
+                            <span>Edit Topology</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rag-workspace">
+                    <div class="panel rag-canvas-panel">
+                        <div class="rag-toolbar">
+                            <div class="rag-legend" aria-label="Graph Legend">
+                                <span class="legend-chip"><i class="legend-shape process-shape"></i> Process (P)</span>
+                                <span class="legend-chip"><i class="legend-shape resource-shape"></i> Resource (R)</span>
+                                <span class="legend-chip"><i class="legend-line request-line"></i> Request (P → R)</span>
+                                <span class="legend-chip"><i class="legend-line alloc-line"></i> Allocation (R → P)</span>
+                                <span class="legend-chip"><i class="legend-shape deadlock-shape"></i> Deadlocked</span>
+                            </div>
+
+                            <div class="rag-controls">
+                                <button type="button" class="btn btn-gold btn-xs" id="rag-sim-play-btn" title="Run Animated Graph Simulation">
+                                    <i data-lucide="play"></i>
+                                    <span id="rag-sim-play-label">Simulate</span>
+                                </button>
+                                <label class="sr-only" for="rag-speed-select">Simulation Speed</label>
+                                <select id="rag-speed-select" class="select-sm" title="Animation Speed">
+                                    <option value="3400">0.25× Very Slow</option>
+                                    <option value="2400">0.5× Slow</option>
+                                    <option value="1600" selected>1.0× Normal</option>
+                                    <option value="900">2.0× Fast</option>
+                                </select>
+                                <label class="sr-only" for="rag-layout-select">Graph Layout</label>
+                                <select id="rag-layout-select" class="select-sm">
+                                    <option value="cose">Force-Directed (CoSE)</option>
+                                    <option value="breadthfirst">Hierarchical Bipartite</option>
+                                    <option value="circle">Circular Ring</option>
+                                    <option value="concentric">Concentric Shells</option>
+                                    <option value="grid">Orthogonal Grid</option>
+                                </select>
+                                <button type="button" class="icon-btn" id="rag-zoom-in-btn" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+                                <button type="button" class="icon-btn" id="rag-zoom-out-btn" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+                                <span class="zoom-readout mono" id="rag-zoom-readout">100%</span>
+                                <button type="button" class="icon-btn" id="rag-fit-btn" title="Fit to Screen"><i data-lucide="scan"></i></button>
+                                <button type="button" class="icon-btn" id="rag-relayout-btn" title="Reset Layout"><i data-lucide="refresh-cw"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="rag-stage-wrap">
+                            <div id="rag-graph" class="rag-stage" aria-label="Resource Allocation Graph Canvas"></div>
+                            <svg id="rag-motion-svg" class="rag-motion-svg" aria-hidden="true"></svg>
+                            <div class="rag-empty-overlay" id="rag-empty-overlay">
+                                <div class="empty-state-box">
+                                    <i data-lucide="share-2"></i>
+                                    <h3>Topology Canvas Empty</h3>
+                                    <p>Create processes and resources in the Simulation Studio or load a curated OS scenario to visualize live directed graph semantics.</p>
+                                    <div class="empty-state-actions">
+                                        <button type="button" class="btn btn-gold btn-sm" data-load-scenario="simple-deadlock">Load Simple Deadlock</button>
+                                        <button type="button" class="btn btn-secondary btn-sm" data-goto="studio">Open Studio</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rag-footer">
+                            <span id="rag-cycle-banner" class="mono">Cycles: None detected</span>
+                            <span class="mono" id="rag-counts-footer">0 Nodes · 0 Directed Edges</span>
+                        </div>
+                    </div>
+
+                    <!-- Inspector Sidebar -->
+                    <aside class="panel rag-inspector-panel" id="rag-inspector">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Entity Inspector</h2>
+                                <p class="panel-subtitle">Select any node or edge in the RAG</p>
+                            </div>
+                        </div>
+                        <div id="rag-inspector-body" class="inspector-body"></div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 3: PROCESS MANAGER
+            =========================================================== -->
+            <section class="module-view" id="view-processes" data-module="processes">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">EXECUTION ENTITIES</div>
+                        <h1>Process Manager</h1>
+                        <p class="view-subtitle">Create, inspect, and manage simulated OS processes, held resource locks, and pending wait queues.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="quick-add-process-btn">
+                            <i data-lucide="zap"></i>
+                            <span>Quick Add Next (P#)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid-manager">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Register Process</h2>
+                                <p class="panel-subtitle">Add an execution thread or process to the active table</p>
+                            </div>
+                        </div>
+                        <form id="pm-create-form" class="stacked-form">
+                            <div class="form-field">
+                                <label for="pm-process-name">Process Identifier</label>
+                                <input type="text" id="pm-process-name" placeholder="e.g., P1, Worker_A, Tx_01" maxlength="24" required>
+                                <span class="field-hint">Unique identifier up to 24 characters.</span>
+                            </div>
+                            <button type="submit" class="btn btn-gold btn-block">
+                                <i data-lucide="plus"></i>
+                                <span>Create Process</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Active Process Table</h2>
+                                <p class="panel-subtitle">Real-time resource footprint and blocking status per process</p>
+                            </div>
+                            <span class="badge mono" id="pm-table-count">0 processes</span>
+                        </div>
+                        <div id="pm-table-container" class="table-wrap"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 4: RESOURCE MANAGER
+            =========================================================== -->
+            <section class="module-view" id="view-resources" data-module="resources">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">CAPACITY &amp; LOCK POOLS</div>
+                        <h1>Resource Manager</h1>
+                        <p class="view-subtitle">Configure single-instance mutexes and multi-instance hardware/software resource pools with strict conservation bounds.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="quick-add-resource-btn">
+                            <i data-lucide="zap"></i>
+                            <span>Quick Add Resource (R#)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid-manager">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Configure Resource Type</h2>
+                                <p class="panel-subtitle">Define resource name and total instance capacity</p>
+                            </div>
+                        </div>
+                        <form id="rm-create-form" class="stacked-form">
+                            <div class="form-field">
+                                <label for="rm-resource-name">Resource Identifier</label>
+                                <input type="text" id="rm-resource-name" placeholder="e.g., R1, Mutex_DB, MemFrame" maxlength="24" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="rm-resource-instances">Total Instances</label>
+                                <input type="number" id="rm-resource-instances" min="1" max="100" value="1" required>
+                                <span class="field-hint">1 = Exclusive Mutex · &gt;1 = Multi-Instance Pool</span>
+                            </div>
+                            <button type="submit" class="btn btn-gold btn-block">
+                                <i data-lucide="plus"></i>
+                                <span>Create Resource</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Resource Capacity Inventory</h2>
+                                <p class="panel-subtitle">Adjust instance counts safely; total capacity cannot drop below active allocations</p>
+                            </div>
+                            <span class="badge mono" id="rm-table-count">0 resources</span>
+                        </div>
+                        <div id="rm-table-container" class="table-wrap"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 5: DEADLOCK ANALYSIS
+            =========================================================== -->
+            <section class="module-view" id="view-analysis" data-module="analysis">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">MATRIX REDUCTION ENGINE</div>
+                        <h1>Deadlock Analysis Workspace</h1>
+                        <p class="view-subtitle">Formal multi-instance deadlock detection via Available, Allocation, Request, Work, and Finish state reduction.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-gold" id="analysis-run-btn">
+                            <i data-lucide="scan-search"></i>
+                            <span>Execute Detection Pass</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Verdict Banner -->
+                <div class="verdict-banner" id="analysis-verdict-banner"></div>
+
+                <!-- Step-by-Step Execution Debugger -->
+                <div class="panel stepper-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Step-by-Step Algorithm Execution</h2>
+                            <p class="panel-subtitle">Inspect how the OS evaluates <code class="inline-code">Request[i] &lt;= Work</code> across each pass</p>
+                        </div>
+                        <div class="stepper-controls">
+                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-first" title="Reset to Initialization"><i data-lucide="skip-back"></i></button>
+                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-prev" title="Previous Step"><i data-lucide="chevron-left"></i><span>Prev</span></button>
+                            <button type="button" class="btn btn-gold btn-xs" id="da-step-play"><i data-lucide="play"></i><span>Auto-Step</span></button>
+                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-next" title="Next Step"><span>Next</span><i data-lucide="chevron-right"></i></button>
+                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-last" title="Jump to Final Result"><i data-lucide="skip-forward"></i></button>
+                            <span class="step-counter mono" id="da-step-counter">Step 0 / 0</span>
+                        </div>
+                    </div>
+
+                    <div class="stepper-stage" id="da-stepper-stage"></div>
+                </div>
+
+                <!-- Vectors & Matrices Grid -->
+                <div class="grid-two-col">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">System Resource Vectors</h2>
+                                <p class="panel-subtitle">Total capacity, initial Available, and live Work vector at selected step</p>
+                            </div>
+                        </div>
+                        <div id="da-vectors-box" class="matrix-scroll"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Finish Vector &amp; Process Classification</h2>
+                                <p class="panel-subtitle">Completion capability at selected step vs. final outcome</p>
+                            </div>
+                        </div>
+                        <div id="da-finish-box" class="matrix-scroll"></div>
+                    </div>
+                </div>
+
+                <div class="grid-two-col">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Allocation Matrix (C)</h2>
+                                <p class="panel-subtitle">Resource instances currently held by each process</p>
+                            </div>
+                        </div>
+                        <div id="da-allocation-matrix" class="matrix-scroll"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Request Matrix (R)</h2>
+                                <p class="panel-subtitle">Additional instances currently awaited by each process</p>
+                            </div>
+                        </div>
+                        <div id="da-request-matrix" class="matrix-scroll"></div>
+                    </div>
+                </div>
+
+                <!-- Coffman Conditions & Blocking Audit -->
+                <div class="grid-two-col">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Coffman Four Conditions Audit</h2>
+                                <p class="panel-subtitle">Live evaluation of necessary deadlock conditions on current state</p>
+                            </div>
+                        </div>
+                        <div id="da-coffman-box"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Completion &amp; Blocking Breakdown</h2>
+                                <p class="panel-subtitle">Processes that can complete vs. blocked dependency chains</p>
+                            </div>
+                        </div>
+                        <div id="da-completion-breakdown"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 6: SIMULATION STUDIO
+            =========================================================== -->
+            <section class="module-view" id="view-studio" data-module="studio">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">INTERACTIVE WORKBENCH</div>
+                        <h1>Simulation Studio</h1>
+                        <p class="view-subtitle">Build topologies, submit allocations and requests, step through execution states, and record scenarios with full Undo/Redo safety.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="studio-save-scenario-btn">
+                            <i data-lucide="bookmark-plus"></i>
+                            <span>Save Scenario</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="studio-export-json-btn">
+                            <i data-lucide="download"></i>
+                            <span>Export JSON</span>
+                        </button>
+                        <label class="btn btn-secondary btn-sm file-btn-label">
+                            <i data-lucide="upload"></i>
+                            <span>Import JSON</span>
+                            <input type="file" id="studio-import-json-input" accept=".json" hidden>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Simulation Transport Bar -->
+                <div class="panel transport-bar">
+                    <div class="transport-group">
+                        <button type="button" class="btn btn-gold btn-sm" id="sim-play-pause-btn">
+                            <i data-lucide="play"></i>
+                            <span id="sim-play-label">Start Simulation</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sim-step-back-btn" title="Step Backward in State History">
+                            <i data-lucide="step-back"></i>
+                            <span>Step Back</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sim-step-fwd-btn" title="Execute One Simulation Step Forward">
+                            <span>Step Forward</span>
+                            <i data-lucide="step-forward"></i>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sim-reset-btn">
+                            <i data-lucide="rotate-ccw"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+
+                    <div class="transport-group">
+                        <div class="speed-control">
+                            <label for="sim-speed-select">SPEED</label>
+                            <select id="sim-speed-select" class="select-sm">
+                                <option value="3400">0.25× Very Slow</option>
+                                <option value="2400">0.5× Slow</option>
+                                <option value="1600" selected>1.0× Normal</option>
+                                <option value="900">2.0× Fast</option>
+                            </select>
+                        </div>
+                        <div class="history-readout mono" id="studio-history-readout">State 1 / 1</div>
+                    </div>
+                </div>
+
+                <div class="studio-grid">
+                    <!-- Left Column: Operations -->
+                    <div class="studio-controls-col">
+                        <!-- Quick Entity Creation -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title">1. Entities (Processes &amp; Resources)</h2>
+                            </div>
+                            <div class="studio-dual-forms">
+                                <form id="studio-proc-form" class="compact-inline-form">
+                                    <input type="text" id="studio-proc-name" placeholder="Process (e.g. P1)" maxlength="20" required>
+                                    <button type="submit" class="btn btn-secondary btn-sm">+ Process</button>
+                                </form>
+                                <form id="studio-res-form" class="compact-inline-form">
+                                    <input type="text" id="studio-res-name" placeholder="Resource (e.g. R1)" maxlength="20" required>
+                                    <input type="number" id="studio-res-total" min="1" max="100" value="1" title="Instances" class="num-xs" required>
+                                    <button type="submit" class="btn btn-secondary btn-sm">+ Resource</button>
+                                </form>
+                            </div>
+                            <div class="entity-pills-wrap" id="studio-entity-pills"></div>
+                        </div>
+
+                        <!-- Relationship Operations -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title">2. Allocate, Request &amp; Release</h2>
+                                    <p class="panel-subtitle">Validated operations preventing negative or invalid counts</p>
+                                </div>
+                            </div>
+                            <form id="studio-op-form" class="stacked-form">
+                                <div class="form-row-two">
+                                    <div class="form-field">
+                                        <label for="studio-op-process">Process</label>
+                                        <select id="studio-op-process" required></select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="studio-op-resource">Resource</label>
+                                        <select id="studio-op-resource" required></select>
+                                    </div>
+                                </div>
+                                <div class="form-row-two">
+                                    <div class="form-field">
+                                        <label for="studio-op-type">Operation</label>
+                                        <select id="studio-op-type" required>
+                                            <option value="allocate">Allocate Resource (R → P)</option>
+                                            <option value="request">Submit Request (P → R)</option>
+                                            <option value="release">Release Held Resource</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="studio-op-instances">Instances</label>
+                                        <input type="number" id="studio-op-instances" min="1" max="100" value="1" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-gold btn-block">
+                                    <i data-lucide="check"></i>
+                                    <span>Execute Operation</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Active Relationships Ledger -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title">3. Active Relationships Ledger</h2>
+                                <span class="badge mono" id="studio-rel-count">0 edges</span>
+                            </div>
+                            <div id="studio-relationships-list" class="ledger-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Studio Canvas & Simulation Feed -->
+                    <div class="studio-canvas-col">
+                        <div class="panel studio-graph-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title">Live Studio RAG View</h2>
+                                    <p class="panel-subtitle" id="studio-sim-narration">Ready — add entities or press Start Simulation to step through runnable processes.</p>
+                                </div>
+                                <button type="button" class="btn btn-ghost btn-xs" id="studio-fit-graph-btn">
+                                    <i data-lucide="scan"></i>
+                                    <span>Fit</span>
+                                </button>
+                            </div>
+                            <div class="studio-stage-wrap">
+                                <div id="studio-rag-graph" class="studio-rag-stage"></div>
+                                <svg id="studio-motion-svg" class="rag-motion-svg" aria-hidden="true"></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 8: EVENT HISTORY (EVENT MONITOR)
+            =========================================================== -->
+            <section class="module-view" id="view-events" data-module="events">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">AUDIT TELEMETRY</div>
+                        <h1>Event Monitor</h1>
+                        <p class="view-subtitle">Complete chronological log of process lifecycle events, allocations, requests, detections, and recovery actions.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="events-export-json-btn">
+                            <i data-lucide="download"></i>
+                            <span>Export Log (JSON)</span>
+                        </button>
+                        <button type="button" class="btn btn-danger-outline btn-sm" id="events-clear-btn">
+                            <i data-lucide="trash-2"></i>
+                            <span>Clear History</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="events-filter-bar">
+                        <div class="search-input-wrap">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="events-search-input" placeholder="Search events by process, resource, message, or type...">
+                        </div>
+                        <div class="filter-pills" id="events-filter-pills" role="tablist" aria-label="Event Category Filter">
+                            <button type="button" class="filter-pill active" data-filter="all">All</button>
+                            <button type="button" class="filter-pill" data-filter="process">Processes</button>
+                            <button type="button" class="filter-pill" data-filter="resource">Resources</button>
+                            <button type="button" class="filter-pill" data-filter="allocation">Allocations</button>
+                            <button type="button" class="filter-pill" data-filter="request">Requests</button>
+                            <button type="button" class="filter-pill" data-filter="release">Releases</button>
+                            <button type="button" class="filter-pill" data-filter="detection">Detection</button>
+                            <button type="button" class="filter-pill" data-filter="recovery">Recovery</button>
+                        </div>
+                    </div>
+
+                    <div id="events-monitor-list" class="events-monitor-list"></div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 9: RECOVERY CENTER
+            =========================================================== -->
+            <section class="module-view" id="view-recovery" data-module="recovery">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">DEADLOCK RESOLUTION CONSOLE</div>
+                        <h1>Recovery Center</h1>
+                        <p class="view-subtitle">Evaluate minimum-victim process termination and resource preemption strategies with non-destructive before-and-after state comparison.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-gold btn-sm" id="recovery-refresh-btn">
+                            <i data-lucide="refresh-cw"></i>
+                            <span>Re-Analyze Recovery Options</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="recovery-status-banner" class="verdict-banner"></div>
+
+                <div class="grid-two-col">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Strategy A — Process Termination</h2>
+                                <p class="panel-subtitle">Abort minimum subset of processes to reclaim held locks immediately</p>
+                            </div>
+                        </div>
+                        <div id="recovery-termination-list"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Strategy B — Resource Preemption &amp; Rollback</h2>
+                                <p class="panel-subtitle">Preempt held instances back to Available and roll victim back to re-request</p>
+                            </div>
+                        </div>
+                        <div id="recovery-preemption-list"></div>
+                    </div>
+                </div>
+
+                <!-- Before & After Comparison Simulator -->
+                <div class="panel" id="recovery-comparison-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Recovery Simulation — Before vs. After Comparison</h2>
+                            <p class="panel-subtitle">Select "Simulate" on any option above to verify state consequences prior to live execution</p>
+                        </div>
+                    </div>
+                    <div id="recovery-comparison-body"></div>
+                </div>
+
+                <!-- Recovery Log -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Executed Recovery Interventions Log</h2>
+                            <p class="panel-subtitle">Audit record of applied deadlock resolutions in this session</p>
+                        </div>
+                    </div>
+                    <div id="recovery-log-list"></div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 10: SCENARIO LIBRARY
+            =========================================================== -->
+            <section class="module-view" id="view-scenarios" data-module="scenarios">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">REUSABLE TOPOLOGIES</div>
+                        <h1>Scenario Library</h1>
+                        <p class="view-subtitle">Load canonical operating systems configurations covering single-instance deadlocks, multi-instance non-deadlock cycles, and resource contention.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-gold btn-sm" id="scenarios-save-current-btn">
+                            <i data-lucide="bookmark-plus"></i>
+                            <span>Save Current Workspace</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scenario-category-tabs" id="scenario-category-tabs">
+                    <button type="button" class="filter-pill active" data-cat="all">All Scenarios</button>
+                    <button type="button" class="filter-pill" data-cat="Deadlock Detection">Deadlock Detection</button>
+                    <button type="button" class="filter-pill" data-cat="Multi-Instance">Multi-Instance</button>
+                    <button type="button" class="filter-pill" data-cat="Contention Analysis">Contention</button>
+                    <button type="button" class="filter-pill" data-cat="Custom">Saved Custom</button>
+                </div>
+
+                <div class="scenarios-grid" id="scenarios-grid"></div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 10: LEARNING CENTER
+            =========================================================== -->
+            <section class="module-view" id="view-learning" data-module="learning">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">OPERATING SYSTEMS CURRICULUM</div>
+                        <h1>Learning Center</h1>
+                        <p class="view-subtitle">Rigorous interactive guide to deadlock theory, Coffman's necessary conditions, Resource Allocation Graph semantics, detection algorithms, prevention, and recovery engineering.</p>
+                    </div>
+                </div>
+
+                <div class="learning-layout">
+                    <aside class="panel learning-toc" id="learning-toc" aria-label="Curriculum Chapters"></aside>
+                    <article class="panel learning-article" id="learning-article"></article>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 12: REPORTS & ANALYTICS
+            =========================================================== -->
+            <section class="module-view" id="view-reports" data-module="reports">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">EXPORT &amp; DOCUMENTATION</div>
+                        <h1>Reports &amp; Analytics</h1>
+                        <p class="view-subtitle">Generate live system state reports, matrix datasets, vector RAG graphics, and formatted PDF/print engineering documentation.</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="report-export-csv-btn">
+                            <i data-lucide="table"></i>
+                            <span>Export Matrices (CSV)</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="report-export-json-btn">
+                            <i data-lucide="file-json"></i>
+                            <span>Export Full Report (JSON)</span>
+                        </button>
+                        <button type="button" class="btn btn-gold btn-sm" id="report-print-pdf-btn">
+                            <i data-lucide="printer"></i>
+                            <span>Generate PDF / Print Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Export Action Cards -->
+                <div class="export-cards-grid">
+                    <div class="panel export-card">
+                        <div class="export-card-top">
+                            <i data-lucide="file-text"></i>
+                            <span class="badge">PDF / PRINT</span>
+                        </div>
+                        <h3>Executive Engineering Report</h3>
+                        <p>Formatted multi-section document including system KPIs, RAG snapshot, Allocation/Request matrices, detection trace, and recovery audit.</p>
+                        <button type="button" class="btn btn-secondary btn-sm" id="card-pdf-btn">Generate PDF Report</button>
+                    </div>
+
+                    <div class="panel export-card">
+                        <div class="export-card-top">
+                            <i data-lucide="share-2"></i>
+                            <span class="badge">PNG &amp; SVG</span>
+                        </div>
+                        <h3>RAG Vector &amp; Raster Exports</h3>
+                        <p>High-resolution 2× PNG and crisp scalable vector SVG exports of the current Resource Allocation Graph topology.</p>
+                        <div class="form-row-btns">
+                            <button type="button" class="btn btn-secondary btn-xs" id="card-png-btn">Download PNG</button>
+                            <button type="button" class="btn btn-secondary btn-xs" id="card-svg-btn">Download SVG</button>
+                        </div>
+                    </div>
+
+                    <div class="panel export-card">
+                        <div class="export-card-top">
+                            <i data-lucide="grid"></i>
+                            <span class="badge">CSV &amp; JSON</span>
+                        </div>
+                        <h3>Matrix &amp; State Telemetry</h3>
+                        <p>Machine-readable Allocation, Request, Available, Work, and Finish vectors and matrices from live state.</p>
+                        <div class="form-row-btns">
+                            <button type="button" class="btn btn-secondary btn-xs" id="card-csv-btn">Download CSV</button>
+                            <button type="button" class="btn btn-secondary btn-xs" id="card-json-btn">Download JSON</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Compiled Report Preview -->
+                <div class="panel" id="reports-live-preview"></div>
+            </section>
+
+            <!-- ==========================================================
+                 MODULE 13: SETTINGS
+            =========================================================== -->
+            <section class="module-view" id="view-settings" data-module="settings">
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">ENVIRONMENT PREFERENCES</div>
+                        <h1>Platform Settings</h1>
+                        <p class="view-subtitle">Configure graph rendering defaults, automatic analysis behavior, and workspace persistence controls.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Visualization &amp; Graph Engine</h2>
+                                <p class="panel-subtitle">Default Cytoscape.js layout and visual telemetry options</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Interface Color Theme</h4>
+                                    <p>Switch between executive dark obsidian and high-contrast light mode.</p>
+                                </div>
+                                <select id="setting-color-theme" class="select-sm">
+                                    <option value="dark">Dark Theme</option>
+                                    <option value="light">Light Theme</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Default Graph Layout</h4>
+                                    <p>Algorithm used to position process and resource nodes automatically.</p>
+                                </div>
+                                <select id="setting-graph-layout" class="select-sm">
+                                    <option value="cose">Force-Directed (CoSE)</option>
+                                    <option value="breadthfirst">Hierarchical Bipartite</option>
+                                    <option value="circle">Circular Ring</option>
+                                    <option value="concentric">Concentric Shells</option>
+                                    <option value="grid">Orthogonal Grid</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Animate Graph Transitions</h4>
+                                    <p>Smoothly interpolate node positions when system topology updates.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-animate-graph" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Display Edge Instance Multipliers</h4>
+                                    <p>Show explicit edge badges (<code class="inline-code">REQ</code> / <code class="inline-code">ALLOC ×k</code>) on directed arrows.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-edge-labels" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Simulation &amp; Safety Controls</h2>
+                                <p class="panel-subtitle">Analysis automation and destructive action safeguards</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Auto-Evaluate Deadlock on Mutation</h4>
+                                    <p>Automatically query the Python detection engine whenever allocations or requests change.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-auto-detect" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Confirm Before Reset</h4>
+                                    <p>Prompt for confirmation before clearing active processes, resources, and relationships.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-confirm-reset" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h4>Persist Session in Browser Storage</h4>
+                                    <p>Keep current topology and saved custom scenarios across browser reloads.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-persist-state" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item setting-danger">
+                                <div>
+                                    <h4>Factory Reset Workspace</h4>
+                                    <p>Clear all processes, resources, relationships, and reset matrices to an empty slate.</p>
+                                </div>
+                                <button type="button" class="btn btn-danger-outline btn-sm" id="setting-reset-workspace-btn">
+                                    <i data-lucide="rotate-ccw"></i>
+                                    <span>Reset Simulation</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- Modal Dialog Root -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+            <h3 id="modal-title">Dialog</h3>
+            <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer" id="modal-footer"></div>
+    </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<!-- Printable Report Container (Visible on Print / PDF Generation) -->
+<div id="print-report-root" class="print-only"></div>
+
+<script src="/static/js/state.js?v=2.4"></script>
+<script src="/static/js/rag.js?v=2.4"></script>
+<script src="/static/js/learning_data.js?v=2.4"></script>
+<script src="/static/js/app.js?v=2.4"></script>
+</body>
+</html>
