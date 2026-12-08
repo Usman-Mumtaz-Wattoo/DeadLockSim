@@ -248,6 +248,99 @@ SCENARIOS = [
             {"process": "P1", "resource": "Lock_B"},
             {"process": "P2", "resource": "Lock_A"}
         ]
+    },
+    {
+        "id": "enterprise-19p-10r-safe-mesh",
+        "title": "Enterprise 19-Process, 10-Resource Safe Mesh",
+        "category": "Multi-Instance",
+        "difficulty": "Advanced",
+        "tags": ["19 Processes", "10 Resources", "Multi-Instance", "Safe Cascade"],
+        "purpose": (
+            "Stress-test multi-instance matrix reduction on a high-density 19-process, "
+            "10-resource cluster (33 total instances, 97% initial utilization) containing "
+            "multiple overlapping wait cycles that still resolve safely across 7 waves."
+        ),
+        "expected_outcome": (
+            "NO DEADLOCK. Anchor workers P17, P18 (acquiring the single free R7 unit), and P19 "
+            "complete first, triggering a 7-pass cascading release that dissolves all cycles and "
+            "completes all 19 processes."
+        ),
+        "processes": [{"name": f"P{i}"} for i in range(1, 20)],
+        "resources": [
+            {"name": "R1", "total": 4},
+            {"name": "R2", "total": 3},
+            {"name": "R3", "total": 4},
+            {"name": "R4", "total": 3},
+            {"name": "R5", "total": 3},
+            {"name": "R6", "total": 3},
+            {"name": "R7", "total": 4},
+            {"name": "R8", "total": 3},
+            {"name": "R9", "total": 3},
+            {"name": "R10", "total": 3}
+        ],
+        "allocations": [
+            {"process": "P19", "resource": "R8", "instances": 1},
+            {"process": "P19", "resource": "R10", "instances": 1},
+            {"process": "P18", "resource": "R1", "instances": 1},
+            {"process": "P18", "resource": "R4", "instances": 1},
+            {"process": "P17", "resource": "R2", "instances": 1},
+            {"process": "P17", "resource": "R6", "instances": 1},
+            {"process": "P16", "resource": "R3", "instances": 1},
+            {"process": "P16", "resource": "R9", "instances": 1},
+            {"process": "P15", "resource": "R5", "instances": 1},
+            {"process": "P15", "resource": "R7", "instances": 1},
+            {"process": "P14", "resource": "R9", "instances": 1},
+            {"process": "P14", "resource": "R10", "instances": 1},
+            {"process": "P13", "resource": "R6", "instances": 1},
+            {"process": "P13", "resource": "R1", "instances": 1},
+            {"process": "P12", "resource": "R3", "instances": 1},
+            {"process": "P11", "resource": "R5", "instances": 1},
+            {"process": "P11", "resource": "R2", "instances": 1},
+            {"process": "P10", "resource": "R3", "instances": 1},
+            {"process": "P10", "resource": "R7", "instances": 1},
+            {"process": "P9", "resource": "R6", "instances": 1},
+            {"process": "P9", "resource": "R9", "instances": 1},
+            {"process": "P8", "resource": "R1", "instances": 1},
+            {"process": "P7", "resource": "R8", "instances": 1},
+            {"process": "P6", "resource": "R4", "instances": 1},
+            {"process": "P5", "resource": "R5", "instances": 1},
+            {"process": "P5", "resource": "R8", "instances": 1},
+            {"process": "P4", "resource": "R3", "instances": 1},
+            {"process": "P4", "resource": "R4", "instances": 1},
+            {"process": "P3", "resource": "R1", "instances": 1},
+            {"process": "P3", "resource": "R7", "instances": 1},
+            {"process": "P2", "resource": "R10", "instances": 1},
+            {"process": "P1", "resource": "R2", "instances": 1}
+        ],
+        "requests": [
+            {"process": "P18", "resource": "R7", "instances": 1},
+            {"process": "P16", "resource": "R8", "instances": 1},
+            {"process": "P16", "resource": "R2", "instances": 1},
+            {"process": "P15", "resource": "R1", "instances": 1},
+            {"process": "P15", "resource": "R10", "instances": 1},
+            {"process": "P14", "resource": "R4", "instances": 1},
+            {"process": "P14", "resource": "R6", "instances": 1},
+            {"process": "P13", "resource": "R9", "instances": 1},
+            {"process": "P12", "resource": "R5", "instances": 1},
+            {"process": "P11", "resource": "R3", "instances": 1},
+            {"process": "P10", "resource": "R5", "instances": 2},
+            {"process": "P9", "resource": "R2", "instances": 2},
+            {"process": "P8", "resource": "R1", "instances": 2},
+            {"process": "P7", "resource": "R8", "instances": 1},
+            {"process": "P7", "resource": "R9", "instances": 2},
+            {"process": "P6", "resource": "R4", "instances": 1},
+            {"process": "P6", "resource": "R8", "instances": 2},
+            {"process": "P5", "resource": "R3", "instances": 3},
+            {"process": "P5", "resource": "R7", "instances": 2},
+            {"process": "P4", "resource": "R1", "instances": 3},
+            {"process": "P4", "resource": "R6", "instances": 2},
+            {"process": "P3", "resource": "R4", "instances": 2},
+            {"process": "P3", "resource": "R9", "instances": 3},
+            {"process": "P2", "resource": "R10", "instances": 2},
+            {"process": "P2", "resource": "R5", "instances": 3},
+            {"process": "P1", "resource": "R2", "instances": 2},
+            {"process": "P1", "resource": "R7", "instances": 3}
+        ]
     }
 ]
 

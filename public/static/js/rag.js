@@ -649,26 +649,28 @@
         return elements;
     }
 
-    function computeLayoutConfig(layoutName, animate) {
+    function computeLayoutConfig(layoutName, animate, nodeCount = 0) {
+        const isLarge = nodeCount >= 20;
         const base = {
             name: layoutName || "cose",
             animate: Boolean(animate),
             animationDuration: animate ? 620 : 0,
             animationEasing: "ease-in-out-cubic",
-            padding: 46,
+            padding: isLarge ? 52 : 46,
             fit: true
         };
         if (base.name === "cose") {
             Object.assign(base, {
-                nodeRepulsion: 9500,
-                idealEdgeLength: 145,
+                nodeRepulsion: isLarge ? 22000 : 9500,
+                idealEdgeLength: isLarge ? 180 : 145,
                 edgeElasticity: 100,
+                gravity: isLarge ? 0.22 : 0.4,
                 randomize: false
             });
         } else if (base.name === "breadthfirst") {
             Object.assign(base, {
                 directed: true,
-                spacingFactor: 1.25
+                spacingFactor: isLarge ? 1.4 : 1.25
             });
         }
         return base;
@@ -751,8 +753,9 @@
 
         if (isVisible) {
             cy.resize();
+            const nCount = cy.nodes().length;
             if (elements.length > 0 && (shouldRunLayout || !allHaveSavedPos)) {
-                cy.layout(computeLayoutConfig(settings.graphLayout, settings.animateGraph)).run();
+                cy.layout(computeLayoutConfig(settings.graphLayout, settings.animateGraph, nCount)).run();
             } else if (elements.length > 0 && shouldRunLayout) {
                 cy.fit(undefined, 46);
             }
@@ -801,6 +804,11 @@
         if (shouldAutoAnimateNewEdges) {
             const layoutWait = nodeStructureChanged ? 520 : 30;
             const drawDuration = Math.max(650, Math.round(baseStepMs * 0.68));
+            const perEdgeStagger = Math.min(
+                240,
+                Math.round(drawDuration * 0.24),
+                Math.max(22, Math.round(1350 / Math.max(1, newlyAddedEdges.length)))
+            );
             newlyAddedEdges.forEach((edgeEl, idx) => {
                 const isReq = edgeEl.data.edgeKind === "request";
                 animateFlow({
@@ -809,7 +817,7 @@
                     kind: isReq ? "request" : "allocation",
                     mode: "grow",
                     duration: drawDuration,
-                    delay: layoutWait + idx * Math.min(240, Math.round(drawDuration * 0.24)),
+                    delay: layoutWait + idx * perEdgeStagger,
                     hideEdgeId: edgeEl.data.id,
                     badge: isReq ? "REQ" : "ALLOC"
                 });
@@ -828,9 +836,15 @@
         const cycleBanner = document.getElementById("rag-cycle-banner");
         if (cycleBanner) {
             const cycles = state.lastDetection?.coffman_conditions?.circular_wait?.cycles || [];
-            cycleBanner.textContent = cycles.length > 0
-                ? `Directed Cycle(s): ${cycles.join(" | ")}`
-                : "Cycles: None detected";
+            if (cycles.length > 2) {
+                cycleBanner.textContent = `Directed Cycle(s): ${cycles.slice(0, 2).join(" | ")} (+${cycles.length - 2} more)`;
+                cycleBanner.title = cycles.join("\n");
+            } else {
+                cycleBanner.textContent = cycles.length > 0
+                    ? `Directed Cycle(s): ${cycles.join(" | ")}`
+                    : "Cycles: None detected";
+                cycleBanner.title = "";
+            }
             cycleBanner.style.color = cycles.length > 0 ? "var(--violet-text)" : "";
         }
     }
@@ -840,7 +854,7 @@
             if (targetView === "rag" && mainCy) {
                 mainCy.resize();
                 if (mainCy.elements().length > 0) {
-                    mainCy.layout(computeLayoutConfig(state.settings.graphLayout, false)).run();
+                    mainCy.layout(computeLayoutConfig(state.settings.graphLayout, false, mainCy.nodes().length)).run();
                 }
                 const readout = document.getElementById("rag-zoom-readout");
                 if (readout) readout.textContent = `${Math.round(mainCy.zoom() * 100)}%`;
@@ -848,7 +862,7 @@
             if (targetView === "studio" && studioCy) {
                 studioCy.resize();
                 if (studioCy.elements().length > 0) {
-                    studioCy.layout(computeLayoutConfig(state.settings.graphLayout, false)).run();
+                    studioCy.layout(computeLayoutConfig(state.settings.graphLayout, false, studioCy.nodes().length)).run();
                 }
             }
         });
@@ -859,6 +873,8 @@
             if (mainCy) {
                 mainCy.resize();
                 if (mainCy.elements().length > 0) mainCy.fit(undefined, 46);
+                const readout = document.getElementById("rag-zoom-readout");
+                if (readout) readout.textContent = `${Math.round(mainCy.zoom() * 100)}%`;
             }
             if (studioCy) {
                 studioCy.resize();
@@ -890,7 +906,7 @@
 
     function relayoutMain(state) {
         if (mainCy && mainCy.elements().length > 0) {
-            mainCy.layout(computeLayoutConfig(state.settings.graphLayout, state.settings.animateGraph)).run();
+            mainCy.layout(computeLayoutConfig(state.settings.graphLayout, state.settings.animateGraph, mainCy.nodes().length)).run();
         }
     }
 

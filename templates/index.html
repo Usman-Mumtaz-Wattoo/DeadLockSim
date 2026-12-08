@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/style.css?v=2.4">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.7">
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
@@ -376,7 +376,7 @@
                 </div>
 
                 <div class="rag-workspace">
-                    <div class="panel rag-canvas-panel">
+                    <div class="panel rag-canvas-panel" id="rag-canvas-panel">
                         <div class="rag-toolbar">
                             <div class="rag-legend" aria-label="Graph Legend">
                                 <span class="legend-chip"><i class="legend-shape process-shape"></i> Process (P)</span>
@@ -410,6 +410,20 @@
                                 <button type="button" class="icon-btn" id="rag-zoom-out-btn" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
                                 <span class="zoom-readout mono" id="rag-zoom-readout">100%</span>
                                 <button type="button" class="icon-btn" id="rag-fit-btn" title="Fit to Screen"><i data-lucide="scan"></i></button>
+                                <button type="button" class="icon-btn" id="rag-fullscreen-btn" title="Full Screen Chart" aria-label="Toggle Full Screen Chart" aria-pressed="false">
+                                    <svg class="fs-icon-enter" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <polyline points="9 21 3 21 3 15"></polyline>
+                                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                                    </svg>
+                                    <svg class="fs-icon-exit" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                        <polyline points="4 14 10 14 10 20"></polyline>
+                                        <polyline points="20 10 14 10 14 4"></polyline>
+                                        <line x1="14" y1="10" x2="21" y2="3"></line>
+                                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                                    </svg>
+                                </button>
                                 <button type="button" class="icon-btn" id="rag-relayout-btn" title="Reset Layout"><i data-lucide="refresh-cw"></i></button>
                             </div>
                         </div>
@@ -1203,9 +1217,9 @@
 <!-- Printable Report Container (Visible on Print / PDF Generation) -->
 <div id="print-report-root" class="print-only"></div>
 
-<script src="/static/js/state.js?v=2.4"></script>
-<script src="/static/js/rag.js?v=2.4"></script>
-<script src="/static/js/learning_data.js?v=2.4"></script>
-<script src="/static/js/app.js?v=2.4"></script>
+<script src="/static/js/state.js?v=2.7"></script>
+<script src="/static/js/rag.js?v=2.7"></script>
+<script src="/static/js/learning_data.js?v=2.7"></script>
+<script src="/static/js/app.js?v=2.7"></script>
 </body>
 </html>

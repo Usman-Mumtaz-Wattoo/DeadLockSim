@@ -30,14 +30,21 @@ def _extract_WaitFor_cycle(process_names, resource_names, allocation, request):
             if allocation[p][r] > 0:
                 adj[r_node].append(f"P:{p}")
 
+    from collections import deque
+
     cycles = []
     seen_signatures = set()
+    max_path_nodes = min((len(process_names) + len(resource_names)) * 2, 16)
+    max_visits_per_start = 1500
+    max_cycles = 12
 
     for start_p in process_names:
         start_node = f"P:{start_p}"
-        stack = [(start_node, [start_node])]
-        while stack:
-            curr, path = stack.pop()
+        queue = deque([(start_node, [start_node])])
+        visits = 0
+        while queue and visits < max_visits_per_start:
+            curr, path = queue.popleft()
+            visits += 1
             for nxt in adj.get(curr, []):
                 if nxt == start_node and len(path) >= 4:
                     raw_labels = [n.split(":", 1)[1] for n in path]
@@ -50,10 +57,11 @@ def _extract_WaitFor_cycle(process_names, resource_names, allocation, request):
                     if canonical not in seen_signatures:
                         seen_signatures.add(canonical)
                         cycles.append(list(canonical) + [canonical[0]])
-                elif nxt not in path and len(path) < (len(process_names) + len(resource_names)) * 2:
-                    stack.append((nxt, path + [nxt]))
+                elif nxt not in path and len(path) < max_path_nodes:
+                    queue.append((nxt, path + [nxt]))
 
-    return cycles
+    cycles.sort(key=len)
+    return cycles[:max_cycles]
 
 
 def detect_deadlock(processes, resources, requests, allocations):

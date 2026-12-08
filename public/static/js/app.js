@@ -716,6 +716,78 @@ document.addEventListener("DOMContentLoaded", () => {
     $("rag-zoom-in-btn").addEventListener("click", () => RAG.zoomBy(1.22));
     $("rag-zoom-out-btn").addEventListener("click", () => RAG.zoomBy(0.82));
     $("rag-fit-btn").addEventListener("click", () => RAG.fitMain());
+
+    // Full Screen toggle for RAG Chart + Chart Options Toolbar
+    const ragCanvasPanel = $("rag-canvas-panel");
+    const ragFullscreenBtn = $("rag-fullscreen-btn");
+
+    function isRagPanelFullscreen() {
+        if (!ragCanvasPanel) return false;
+        const nativeFsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        return nativeFsEl === ragCanvasPanel || ragCanvasPanel.classList.contains("is-fullscreen");
+    }
+
+    function syncRagFullscreenUI() {
+        if (!ragCanvasPanel || !ragFullscreenBtn) return;
+        const active = isRagPanelFullscreen();
+        ragFullscreenBtn.classList.toggle("active", active);
+        ragFullscreenBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        ragFullscreenBtn.title = active ? "Exit Full Screen (Esc)" : "Full Screen Chart";
+        const enterIcon = ragFullscreenBtn.querySelector(".fs-icon-enter");
+        const exitIcon = ragFullscreenBtn.querySelector(".fs-icon-exit");
+        if (enterIcon) enterIcon.hidden = active;
+        if (exitIcon) exitIcon.hidden = !active;
+        document.body.classList.toggle("rag-fs-lock", ragCanvasPanel.classList.contains("is-fullscreen"));
+
+        RAG.resizeCanvases();
+        setTimeout(() => RAG.resizeCanvases(), 120);
+    }
+
+    async function toggleRagFullscreen() {
+        if (!ragCanvasPanel) return;
+        const nativeFsEl = document.fullscreenElement || document.webkitFullscreenElement;
+
+        if (isRagPanelFullscreen()) {
+            ragCanvasPanel.classList.remove("is-fullscreen");
+            if (nativeFsEl === ragCanvasPanel) {
+                try {
+                    if (document.exitFullscreen) await document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                } catch (_) {
+                    // Fallback class already cleared
+                }
+            }
+            syncRagFullscreenUI();
+            return;
+        }
+
+        // Try native browser Fullscreen API first; seamlessly fall back to viewport overlay
+        const reqFs = ragCanvasPanel.requestFullscreen || ragCanvasPanel.webkitRequestFullscreen;
+        if (reqFs) {
+            try {
+                await reqFs.call(ragCanvasPanel);
+                syncRagFullscreenUI();
+                return;
+            } catch (_) {
+                // Fall back to CSS fixed fullscreen mode below
+            }
+        }
+        ragCanvasPanel.classList.add("is-fullscreen");
+        syncRagFullscreenUI();
+    }
+
+    if (ragFullscreenBtn) {
+        ragFullscreenBtn.addEventListener("click", toggleRagFullscreen);
+    }
+    document.addEventListener("fullscreenchange", syncRagFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", syncRagFullscreenUI);
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && ragCanvasPanel && ragCanvasPanel.classList.contains("is-fullscreen")) {
+            ragCanvasPanel.classList.remove("is-fullscreen");
+            syncRagFullscreenUI();
+        }
+    });
+
     $("rag-relayout-btn").addEventListener("click", () => RAG.relayoutMain(state));
     $("rag-export-png-btn").addEventListener("click", () => {
         try {

@@ -278,12 +278,27 @@ class TestFlaskAPIRoutes(unittest.TestCase):
         self.assertTrue(any(r["name"] == "Lock_Test_1" for r in list_r.get_json()))
 
     def test_all_curated_scenarios_are_valid(self):
-        for sc in list_scenarios():
+        scenarios = list_scenarios()
+        self.assertGreaterEqual(len(scenarios), 8)
+        for sc in scenarios:
             det = detect_deadlock(
                 sc["processes"], sc["resources"], sc["requests"], sc["allocations"]
             )
             self.assertIn("deadlock", det)
             self.assertIn("iterations", det)
+
+        mesh = next((s for s in scenarios if s["id"] == "enterprise-19p-10r-safe-mesh"), None)
+        self.assertIsNotNone(mesh)
+        self.assertEqual(len(mesh["processes"]), 19)
+        self.assertEqual(len(mesh["resources"]), 10)
+        self.assertTrue(all(r["total"] > 1 for r in mesh["resources"]))
+        mesh_det = detect_deadlock(
+            mesh["processes"], mesh["resources"], mesh["requests"], mesh["allocations"]
+        )
+        self.assertFalse(mesh_det["deadlock"])
+        self.assertEqual(mesh_det["status"], "NO DEADLOCK")
+        self.assertEqual(len(mesh_det["completed_processes"]), 19)
+        self.assertGreater(len(mesh_det["cycles"]), 0)
 
 
 class TestFrontendDOMAndThemeIntegrity(unittest.TestCase):
@@ -378,10 +393,14 @@ class TestFrontendDOMAndThemeIntegrity(unittest.TestCase):
         self.assertIn("rag-motion-svg", parser.ids)
         self.assertIn("studio-motion-svg", parser.ids)
         self.assertIn("rag-sim-play-btn", parser.ids)
+        self.assertIn("rag-canvas-panel", parser.ids)
+        self.assertIn("rag-fit-btn", parser.ids)
+        self.assertIn("rag-fullscreen-btn", parser.ids)
         with self.client.get("/static/css/style.css") as css_resp:
             css_text = css_resp.data.decode("utf-8")
             self.assertIn('[data-theme="light"]', css_text)
             self.assertIn(".rag-motion-svg", css_text)
+            self.assertIn(".rag-canvas-panel.is-fullscreen", css_text)
 
         js_combined = ""
         for path in [
