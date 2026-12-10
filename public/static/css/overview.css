@@ -1,0 +1,200 @@
+/* Overview is a container so the layout follows the collapsible navigation. */
+#view-overview {
+    container: dashboard / inline-size;
+    --sheet: #161f2b;
+    --rule: #2a3748;
+    --muted: #a1b1c6;
+    --blue: #669fff;
+    --green: #44d5af;
+    --purple: #b39aff;
+    --red: #ff8493;
+    --pad: 20px;
+    font-size: 13px;
+    color: var(--ivory);
+    font-variant-numeric: tabular-nums;
+
+    & [hidden] { display: none !important; }
+    & :is(h1,h2,h3,p) { margin: 0; }
+    & h1 { font: 700 27px/1.25 var(--font-display); letter-spacing: -.85px; }
+    & h2 { display: flex; gap: 9px; align-items: center; font-size: 15px; letter-spacing: -.28px; }
+    & h2 svg { width: 17px; height: 17px; color: var(--blue); flex: none; }
+    & small, & p { color: var(--muted); line-height: 1.55; }
+    & small { display: block; font-size: 11.5px; }
+    & button { display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        font: 600 12px var(--font-sans); transition: background .16s, color .16s, transform .16s; }
+    & button svg { width: 15px; height: 15px; }
+    & button:active { transform: translateY(1px); }
+    & .blue { --tone: var(--blue); }
+    & .green { --tone: var(--green); }
+    & .purple { --tone: var(--purple); }
+    & .cyan { --tone: #55c9ee; }
+    & .red { --tone: var(--red); }
+    & .gray { --tone: var(--muted); }
+    & :is(.ov-heading,header,footer,.ov-line,.ov-share,.ov-summary,#ov-key) {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    & :is(.ov-heading,header,footer) { justify-content: space-between; }
+    & .ov-heading { margin-bottom: 22px; gap: 15px; }
+    & .ov-heading p { margin-top: 5px; }
+    & .ov-btn { border: 1px solid var(--border-strong); background: var(--sheet);
+        border-radius: 8px; padding: 10px 14px; color: var(--ivory); }
+    & .primary { background: #306deb; border-color: #5289fa; color: white; box-shadow: inset 0 1px #ffffff21; }
+    & .ov-btn:hover { background: var(--slate-hover); }
+    & .primary:hover { background: #245ed3; }
+    & .ov-link { color: var(--muted); background: none; border: none; padding: 6px 0; }
+    & .ov-link:hover { color: var(--blue); }
+    & :is(#ov-state,.ov-breakdown span,.ov-summary span,#ov-key span) {
+        display: flex; align-items: center; gap: 7px; font-size: 12px;
+    }
+    & :is(#ov-state,.ov-breakdown span:not(:last-child),.ov-summary span,#ov-key span)::before {
+        content: ""; width: 8px; height: 8px; background: var(--tone); border-radius: 50%; flex: none;
+    }
+    & #ov-state { font-size: 11px; font-weight: 600; padding: 4px 9px;
+        color: var(--tone); border-radius: 20px; background: color-mix(in srgb,var(--tone) 10%,transparent); }
+    & :is(.ov-panel,.ov-metrics) {
+        border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet);
+        box-shadow: 0 5px 16px #050c1412; min-width: 0; overflow: hidden;
+    }
+    & .ov-metrics { display: grid; grid-template-columns: repeat(4,1fr); margin-bottom: 18px;
+        background: linear-gradient(110deg,#568aff09,transparent 65%),var(--sheet); }
+    & .ov-metric { display: flex; align-items: start; gap: 13px; padding: 0 var(--pad);
+        margin: 20px 0; color: var(--muted); font-weight: 500; font-size: 12px; }
+    & .ov-metric + .ov-metric { border-left: 1px solid var(--rule); }
+    & .ov-metric svg, & #ov-start > svg { width: 36px; height: 36px; padding: 9px;
+        background: color-mix(in srgb,var(--tone) 12%,transparent); color: var(--tone); border-radius: 10px;
+        flex: none; transition: transform .2s; }
+    & .ov-metric:hover svg { transform: translateY(-2px); }
+    & .ov-metric strong { display: block; font-size: 27px; line-height: 1.4; color: var(--ivory); letter-spacing: -.8px; }
+    & .ov-grid { display: grid; gap: 18px; grid-template-columns: minmax(0,1.72fr) minmax(330px,1fr); }
+    & .ov-panel { display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
+    & .ov-panel:hover { border-color: var(--border-strong); box-shadow: 0 6px 22px #050c1420; }
+    & header { padding: 14px var(--pad); border-bottom: 1px solid var(--rule); }
+    & footer { padding: 14px var(--pad); border-top: 1px solid var(--rule); }
+    & footer div { min-width: 0; overflow-wrap: anywhere; }
+    & #ov-result { color: var(--tone); font-weight: 600; }
+    & #ov-detail { margin-top: 3px; }
+    & .ov-stage { flex: 1; display: flex; flex-direction: column; position: relative;
+        background: radial-gradient(circle,#7396c126 1px,transparent 1.3px) center / 19px 19px,
+            radial-gradient(ellipse at center,#3874d010,transparent 75%),var(--obsidian); }
+    & #ov-graph { position: relative; flex: 1; min-height: clamp(270px,24vw,390px); }
+    & .ov-graph-tip {
+        position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+        padding: 6px 10px; background: var(--slate); border: 1px solid var(--border-strong);
+        border-radius: 6px; font: 11px var(--font-mono); max-width: 95%;
+        width: max-content; overflow-wrap: anywhere; pointer-events: none;
+    }
+    & #ov-start { position: absolute; inset: 0 12px 36px; display: grid; align-content: center;
+        justify-items: center; text-align: center; gap: 7px; }
+    & #ov-start > svg { --tone: var(--blue); width: 48px; height: 48px; padding: 11px; margin-bottom: 5px; }
+    & #ov-start .ov-line { justify-content: center; margin-top: 10px; }
+    & #ov-key { justify-content: center; gap: 8px 18px; padding: 12px; color: var(--muted); }
+    & #ov-key span { font-size: 11px; }
+    & #ov-key span:nth-child(2)::before { border-radius: 2px; }
+    & #ov-key span:nth-child(n+3)::before { width: 17px; height: 0; border-top: 2px solid var(--tone); border-radius: 0; }
+    & #ov-key span:nth-child(4)::before { border-top-style: dashed; }
+    & :is(#ov-capacity,#ov-processes,#ov-events) { padding: var(--pad); flex: 1; }
+    & .ov-empty { text-align: center; padding: 36px 15px; margin: auto; max-width: 280px; }
+    & :is(#ov-capacity,#ov-processes,#ov-events):has(.ov-empty) { display: grid; align-items: center; }
+    & .ov-share { justify-content: space-evenly; gap: 18px; padding: 5px 0 23px; }
+    & .ov-ring { width: clamp(124px,12cqi,158px); aspect-ratio: 1; position: relative;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    & .ov-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: var(--green); stroke-width: 10; }
+    & .ov-ring circle + circle { stroke: var(--blue); }
+    & .ov-ring strong { font-size: 21px; letter-spacing: -.7px; }
+    & .ov-breakdown { flex: 1; max-width: 190px; min-width: 120px; color: var(--muted); }
+    & .ov-breakdown span { padding: 6px 0; }
+    & .ov-breakdown span:last-child { border-top: 1px solid var(--rule); margin-top: 6px; padding-top: 12px; }
+    & .ov-breakdown b { margin-left: auto; color: var(--ivory); font-size: 14px; }
+    & .ov-caption, & .ov-event b { font: 600 10px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    & .ov-caption { margin-bottom: 10px; }
+    & .ov-scroll { overflow: auto; max-height: 208px; scrollbar-width: thin; }
+    & .ov-pool { position: relative; padding: 8px 0; }
+    & .ov-pool > div:first-child { display: flex; align-items: center; gap: 8px; font: 12px var(--font-mono); }
+    & .ov-pool b { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+    & .ov-pool span { margin-left: auto; color: var(--muted); white-space: nowrap; }
+    & .ov-pool em { color: var(--purple); font: 11px var(--font-sans); white-space: nowrap; }
+    & .ov-track { height: 7px; background: var(--green); margin-top: 8px; overflow: hidden; border-radius: 4px; }
+    & .ov-track i { display: block; height: 100%; background: var(--blue); }
+    & .ov-tip { display: none; position: absolute; inset: 2px 0 auto; background: var(--slate);
+        border: 1px solid var(--border-strong); color: var(--ivory); padding: 4px; text-align: center; border-radius: 6px; }
+    & .ov-pool:is(:focus,:hover) .ov-tip { display: block; }
+    & :is(.ov-strip,.ov-history) { display: flex; gap: 3px; overflow: hidden; border-radius: 5px; height: 12px; }
+    & :is(.ov-strip,.ov-history) i { background: var(--tone); transition: opacity .18s; }
+    & :is(.ov-strip,.ov-history):hover i:not(:hover) { opacity: .55; }
+    & .ov-summary { gap: 8px 20px; padding: 15px 0 18px; color: var(--muted); }
+    & .ov-summary b { color: var(--ivory); }
+    & table { width: 100%; border-collapse: collapse; text-align: right; font-size: 12px; }
+    & :is(td,th) { padding: 10px 3px; border-bottom: 1px solid var(--rule); }
+    & th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--sheet); }
+    & :is(td,th):nth-child(-n+2) { text-align: left; overflow-wrap: anywhere; }
+    & td:nth-child(2) { color: var(--tone); }
+    & tbody tr:hover { background: var(--table-hover-bg); }
+    & #ov-checks:not(:empty) { padding: var(--pad) var(--pad) 0; }
+    & .ov-history { margin-bottom: 6px; }
+    & .ov-history i { flex: 1; max-width: 32px; border-radius: 3px; }
+    & #ov-events:not(:has(.ov-empty)) { max-height: 310px; overflow: auto; scrollbar-width: thin; }
+    & .ov-event { display: flex; gap: 12px; position: relative; font-size: 12px; padding: 0 0 15px 17px;
+        line-height: 1.5; overflow-wrap: anywhere; }
+    & .ov-event::before { content: ""; position: absolute; left: 0; top: 4px; width: 7px; height: 7px;
+        border-radius: 50%; background: var(--tone); }
+    & .ov-event:not(:last-child)::after { content: ""; position: absolute; left: 3px; top: 15px; bottom: 0; border-left: 1px solid var(--rule); }
+    & .ov-event b { color: var(--tone); display: block; margin-bottom: 4px; }
+    & time { white-space: nowrap; margin-left: auto; color: var(--muted); font: 11px var(--font-mono); }
+}
+
+[data-theme="light"] #view-overview {
+    --sheet: white; --rule: var(--border); --muted: #53657a;
+    --green: #0c9176; --blue: #306deb; --red: #c02c46; --purple: #7651cf;
+}
+@container dashboard (max-width: 890px) {
+    #view-overview .ov-metric { flex-direction: column; gap: 6px; padding: 0 12px; }
+    #view-overview .ov-grid { grid-template-columns: 1fr; }
+    #view-overview #ov-capacity:not(:has(.ov-empty)) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    #view-overview .ov-share { grid-row: span 2; padding: 0; }
+}
+@container dashboard (max-width: 620px) {
+    #view-overview .ov-grid { gap: 14px; }
+    #view-overview .ov-metrics { grid-template-columns: 1fr 1fr; }
+    #view-overview .ov-metric:nth-child(3) { border-left: none; }
+    #view-overview .ov-metric { margin: 12px 0; }
+    #view-overview #ov-capacity:not(:has(.ov-empty)) { display: block; }
+    #view-overview .ov-share { padding-bottom: 22px; }
+    #view-overview .ov-panel { --pad: 13px; }
+    #view-overview .ov-btn { padding: 9px; font-size: 11px; }
+    #view-overview .ov-link span { display: none; }
+    #view-overview table { font-size: 11px; }
+    #view-overview .ov-event { flex-wrap: wrap; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #view-overview, #view-overview * { transition: none; animation: none; }
+}
+
+/* Keep the existing toolbar controls within the Overview viewport. */
+@media (max-width: 720px) {
+    .workspace-wrapper:has(#view-overview.active) .topbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 8px 12px;
+        gap: 6px;
+    }
+    .workspace-wrapper:has(#view-overview.active) .breadcrumb > :not(.breadcrumb-current) { display: none; }
+    .workspace-wrapper:has(#view-overview.active) .topbar-right {
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 6px;
+    }
+}
+@container dashboard (max-width: 310px) {
+    #view-overview .ov-metric { padding: 0 8px; }
+    #view-overview .ov-metric small { font-size: 10px; }
+    #view-overview .ov-line { gap: 6px; }
+    #view-overview .ov-btn { padding: 8px 6px; gap: 4px; }
+    #view-overview .ov-ring { width: 110px; }
+    #view-overview .ov-share { gap: 10px; }
+    #view-overview .ov-ring strong { font-size: 18px; }
+    #view-overview .ov-breakdown { min-width: 115px; }
+    #view-overview #ov-graph { min-height: 310px; }
+    #view-overview #ov-start { bottom: 60px; }
+    #view-overview :is(th,td) { font-size: 10px; padding: 9px 1px; }
+}
+#view-overview .ov-ring svg.unused { stroke: var(--rule); }

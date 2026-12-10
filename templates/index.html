@@ -12,7 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/style.css?v=2.7">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.8">
+    <link rel="stylesheet" href="/static/css/overview.css">
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
@@ -201,151 +202,84 @@
                  MODULE 1: EXECUTIVE OVERVIEW
             =========================================================== -->
             <section class="module-view active" id="view-overview" data-module="overview">
-                <div class="view-header">
+                <div class="ov-heading">
                     <div>
-                        <div class="eyebrow">REAL-TIME TELEMETRY</div>
-                        <h1>Executive Overview</h1>
-                        <p class="view-subtitle">Live operating system resource allocation posture, contention metrics, and algorithmic state diagnostics.</p>
+                        <div class="ov-line"><h1>Overview</h1><span id="ov-state" role="status">Checking</span></div>
+                        <p>Monitor resource allocation, process dependencies and deadlocks.</p>
                     </div>
-                    <div class="view-header-actions">
-                        <button type="button" class="btn btn-secondary" data-goto="scenarios">
-                            <i data-lucide="sparkles"></i>
-                            <span>Load Demo Scenario</span>
-                        </button>
-                        <button type="button" class="btn btn-gold" data-goto="studio">
-                            <i data-lucide="sliders-horizontal"></i>
-                            <span>Open Simulation Studio</span>
-                        </button>
+                    <div class="ov-line">
+                        <button class="ov-btn" data-goto="scenarios"><i data-lucide="folder-open"></i>Load scenario</button>
+                        <button class="ov-btn primary" data-goto="studio"><i data-lucide="sliders-horizontal"></i>Open simulator</button>
                     </div>
                 </div>
-
-                <!-- Primary KPI Strip (7 Real Metrics) -->
-                <div class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-header">
-                            <span>TOTAL PROCESSES</span>
-                            <i data-lucide="cpu"></i>
-                        </div>
-                        <div class="kpi-value mono" id="kpi-processes">0</div>
-                        <div class="kpi-meta" id="kpi-processes-meta">0 active · 0 waiting</div>
+                <div class="ov-metrics">
+                    <div class="ov-metric blue">
+                        <i data-lucide="cpu"></i>
+                        <div>Processes<strong id="kpi-processes">—</strong><small id="kpi-processes-meta"></small></div>
                     </div>
-
-                    <div class="kpi-card">
-                        <div class="kpi-header">
-                            <span>RESOURCE TYPES</span>
-                            <i data-lucide="layers"></i>
-                        </div>
-                        <div class="kpi-value mono" id="kpi-resources">0</div>
-                        <div class="kpi-meta" id="kpi-resources-meta">0 total instances</div>
+                    <div class="ov-metric purple">
+                        <i data-lucide="layers"></i>
+                        <div>Resource types<strong id="kpi-resources">—</strong><small id="kpi-resources-meta"></small></div>
                     </div>
-
-                    <div class="kpi-card">
-                        <div class="kpi-header">
-                            <span>ALLOCATED INSTANCES</span>
-                            <i data-lucide="lock"></i>
-                        </div>
-                        <div class="kpi-value mono" id="kpi-allocated">0</div>
-                        <div class="kpi-meta" id="kpi-allocated-meta">Currently held by processes</div>
+                    <div class="ov-metric green">
+                        <i data-lucide="lock"></i>
+                        <div>Allocated<strong id="kpi-allocated">—</strong><small id="kpi-allocated-meta"></small></div>
                     </div>
-
-                    <div class="kpi-card">
-                        <div class="kpi-header">
-                            <span>AVAILABLE INSTANCES</span>
-                            <i data-lucide="unlock"></i>
-                        </div>
-                        <div class="kpi-value mono" id="kpi-available">0</div>
-                        <div class="kpi-meta" id="kpi-available-meta">Free in OS pool</div>
-                    </div>
-
-                    <div class="kpi-card">
-                        <div class="kpi-header">
-                            <span>SYSTEM UTILIZATION</span>
-                            <i data-lucide="gauge"></i>
-                        </div>
-                        <div class="kpi-value mono" id="kpi-utilization">0.0%</div>
-                        <div class="kpi-bar-track">
-                            <div class="kpi-bar-fill" id="kpi-utilization-bar" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <div class="kpi-card">
-                        <div class="kpi-header">
-                            <span>SYSTEM STATE</span>
-                            <i data-lucide="activity"></i>
-                        </div>
-                        <div class="kpi-value kpi-state" id="kpi-system-state">IDLE</div>
-                        <div class="kpi-meta" id="kpi-system-state-meta">0 pending requests</div>
-                    </div>
-
-                    <div class="kpi-card kpi-card-wide">
-                        <div class="kpi-header">
-                            <span>DEADLOCK STATUS</span>
-                            <i data-lucide="shield-alert"></i>
-                        </div>
-                        <div class="kpi-status-row">
-                            <div>
-                                <div class="kpi-value kpi-deadlock" id="kpi-deadlock-status">NO DEADLOCK</div>
-                                <div class="kpi-meta" id="kpi-deadlock-meta">Verified by Work/Finish detection engine</div>
-                            </div>
-                            <button type="button" class="btn btn-secondary btn-sm" data-goto="analysis">
-                                <span>Inspect Matrices</span>
-                                <i data-lucide="arrow-up-right"></i>
-                            </button>
-                        </div>
+                    <div class="ov-metric cyan">
+                        <i data-lucide="unlock"></i>
+                        <div>Available<strong id="kpi-available">—</strong><small id="kpi-available-meta"></small></div>
                     </div>
                 </div>
-
-                <!-- Analytical Charts Row -->
-                <div class="grid-two-col">
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <h2 class="panel-title">Resource Utilization &amp; Demand</h2>
-                                <p class="panel-subtitle">Allocated vs. available capacity and pending request pressure per resource</p>
+                <div class="ov-grid">
+                    <article class="ov-panel ov-topology">
+                        <header>
+                            <h2><i data-lucide="network"></i>Allocation graph</h2>
+                            <button class="ov-link" data-goto="rag" aria-label="Open full RAG visualizer"><span>Expand</span><i data-lucide="maximize-2"></i></button>
+                        </header>
+                        <div class="ov-stage">
+                            <div id="ov-graph" aria-label="Resource allocation graph"></div>
+                            <div id="ov-start">
+                                <i data-lucide="workflow"></i>
+                                <h3>Start with a scenario</h3>
+                                <p>Compare a deadlock with a cycle that can resolve.</p>
+                                <div class="ov-line">
+                                    <button class="ov-btn" data-load-scenario="simple-deadlock" data-open-module="overview">Simple deadlock</button>
+                                    <button class="ov-btn" data-load-scenario="multi-instance-cycle-no-deadlock" data-open-module="overview">Multi-instance cycle</button>
+                                </div>
                             </div>
-                            <button type="button" class="btn btn-ghost btn-xs" data-goto="resources">Manage</button>
-                        </div>
-                        <div class="chart-container" id="overview-resource-chart"></div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <h2 class="panel-title">Process Activity &amp; Dependency Footprint</h2>
-                                <p class="panel-subtitle">Held resource instances vs. outstanding requests by process</p>
+                            <div id="ov-key">
+                                <span class="blue">Process</span><span class="green">Resource</span>
+                                <span class="green">Allocation</span><span class="purple">Request</span>
+                                <span class="red" hidden>Deadlock</span>
                             </div>
-                            <button type="button" class="btn btn-ghost btn-xs" data-goto="processes">Manage</button>
                         </div>
-                        <div class="chart-container" id="overview-process-chart"></div>
-                    </div>
-                </div>
-
-                <!-- Topology Snapshot & Recent Events Row -->
-                <div class="grid-asymmetric">
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <h2 class="panel-title">Live Topology Summary</h2>
-                                <p class="panel-subtitle">Active resource allocation and request dependencies</p>
-                            </div>
-                            <button type="button" class="btn btn-secondary btn-xs" data-goto="rag">
-                                <i data-lucide="maximize-2"></i>
-                                <span>Full RAG Visualizer</span>
-                            </button>
-                        </div>
-                        <div class="overview-topology-box" id="overview-topology-preview"></div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <h2 class="panel-title">Recent System Events</h2>
-                                <p class="panel-subtitle">Chronological audit trail of state mutations</p>
-                            </div>
-                            <button type="button" class="btn btn-ghost btn-xs" data-goto="events">View All</button>
-                        </div>
-                        <div class="compact-event-list" id="overview-recent-events"></div>
-                    </div>
+                        <footer>
+                            <div><strong id="ov-result"></strong><small id="ov-detail"></small></div>
+                            <button class="ov-link" data-goto="analysis">Inspect matrices<i data-lucide="arrow-up-right"></i></button>
+                        </footer>
+                    </article>
+                    <article class="ov-panel">
+                        <header>
+                            <h2><i data-lucide="chart-pie"></i>Resource utilization</h2>
+                            <button class="ov-link" data-goto="resources" aria-label="Manage resources"><i data-lucide="arrow-up-right"></i></button>
+                        </header>
+                        <div id="ov-capacity"></div>
+                    </article>
+                    <article class="ov-panel">
+                        <header>
+                            <h2><i data-lucide="cpu"></i>Process distribution</h2>
+                            <button class="ov-link" data-goto="processes">Manage<i data-lucide="arrow-up-right"></i></button>
+                        </header>
+                        <div id="ov-processes"></div>
+                    </article>
+                    <article class="ov-panel">
+                        <header>
+                            <h2><i data-lucide="activity"></i>Recent activity</h2>
+                            <button class="ov-link" data-goto="events">View all<i data-lucide="arrow-up-right"></i></button>
+                        </header>
+                        <div id="ov-checks"></div>
+                        <div id="ov-events"></div>
+                    </article>
                 </div>
             </section>
 
@@ -1218,8 +1152,9 @@
 <div id="print-report-root" class="print-only"></div>
 
 <script src="/static/js/state.js?v=2.7"></script>
-<script src="/static/js/rag.js?v=2.7"></script>
+<script src="/static/js/rag.js?v=2.8"></script>
 <script src="/static/js/learning_data.js?v=2.7"></script>
-<script src="/static/js/app.js?v=2.7"></script>
+<script src="/static/js/overview.js"></script>
+<script src="/static/js/app.js?v=2.8"></script>
 </body>
 </html>

@@ -1061,6 +1061,7 @@
     }
 
     window.RAGVisualizer = {
+        buildElements,
         init,
         render,
         refreshVisibleCanvas,
