@@ -48,22 +48,22 @@
     function getPalette(isLight) {
         if (isLight) {
             return {
-                canvasBg: "#F5F8FC",
-                nodeText: "#17243A",
-                procFill: "#E6EFFE",
-                procBorder: "#235DBA",
-                resFill: "#E2F4EE",
-                resBorder: "#087D67",
-                waitBorder: "#694FBE",
-                deadFill: "#FEF2F2",
-                deadBorder: "#B82D4A",
-                reqEdge: "#694FBE",
-                allocEdge: "#087D67",
-                deadReqEdge: "#B82D4A",
-                deadAllocEdge: "#A1233B",
-                edgeLabelText: "#334155",
-                edgeLabelBg: "#FDFEFF",
-                selectedBorder: "#17243A"
+                canvasBg: "#DEE7EE",
+                nodeText: "#22354A",
+                procFill: "#D2E1EF",
+                procBorder: "#315E88",
+                resFill: "#D3E6E2",
+                resBorder: "#246C60",
+                waitBorder: "#64518C",
+                deadFill: "#ECDDE4",
+                deadBorder: "#933D52",
+                reqEdge: "#64518C",
+                allocEdge: "#246C60",
+                deadReqEdge: "#933D52",
+                deadAllocEdge: "#873449",
+                edgeLabelText: "#354B62",
+                edgeLabelBg: "#E8EEF3",
+                selectedBorder: "#22354A"
             };
         }
         return {

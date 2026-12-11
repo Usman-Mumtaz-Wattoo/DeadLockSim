@@ -27,7 +27,7 @@
     & .blue { --tone: var(--blue); }
     & .green { --tone: var(--green); }
     & .purple { --tone: var(--purple); }
-    & .cyan { --tone: #55c9ee; }
+    & .cyan { --tone: var(--cyan, #55c9ee); }
     & .red { --tone: var(--red); }
     & .gray { --tone: var(--muted); }
     & :is(.ov-heading,header,footer,.ov-line,.ov-share,.ov-summary,#ov-key) {

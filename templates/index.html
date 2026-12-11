@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/style.css?v=2.9">
-    <link rel="stylesheet" href="/static/css/overview.css?v=2.9">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.12">
+    <link rel="stylesheet" href="/static/css/overview.css?v=2.12">
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
@@ -540,22 +540,49 @@
 
                 <!-- Step-by-Step Execution Debugger -->
                 <div class="panel stepper-panel">
-                    <div class="panel-header">
+                    <header class="panel-header">
                         <div>
-                            <h2 class="panel-title">Step-by-Step Algorithm Execution</h2>
-                            <p class="panel-subtitle">Inspect how the OS evaluates <code class="inline-code">Request[i] &lt;= Work</code> across each pass</p>
+                            <h2 class="panel-title">Detection walkthrough</h2>
+                            <p class="panel-subtitle">Follow what the algorithm checks and how each step changes the available resources.</p>
                         </div>
-                        <div class="stepper-controls">
-                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-first" title="Reset to Initialization"><i data-lucide="skip-back"></i></button>
-                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-prev" title="Previous Step"><i data-lucide="chevron-left"></i><span>Prev</span></button>
-                            <button type="button" class="btn btn-gold btn-xs" id="da-step-play"><i data-lucide="play"></i><span>Auto-Step</span></button>
-                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-next" title="Next Step"><span>Next</span><i data-lucide="chevron-right"></i></button>
-                            <button type="button" class="btn btn-secondary btn-xs" id="da-step-last" title="Jump to Final Result"><i data-lucide="skip-forward"></i></button>
-                            <span class="step-counter mono" id="da-step-counter">Step 0 / 0</span>
+                        <span class="step-counter mono" id="da-step-counter" role="status">Step 0 / 0</span>
+                    </header>
+                    <div class="da-step-navigation">
+                        <div class="stepper-controls" role="group" aria-label="Detection walkthrough controls">
+                            <button type="button" class="btn btn-secondary btn-sm" id="da-step-first" title="First step" aria-label="First step"><i data-lucide="skip-back"></i></button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="da-step-prev"><i data-lucide="chevron-left"></i><span>Previous</span></button>
+                            <button type="button" class="btn btn-gold btn-sm" id="da-step-play"><i data-lucide="play"></i><span>Auto-play</span></button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="da-step-next"><span>Next</span><i data-lucide="chevron-right"></i></button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="da-step-last" title="Final step" aria-label="Final step"><i data-lucide="skip-forward"></i></button>
                         </div>
+                        <progress id="da-step-progress" max="1" value="0" aria-label="Detection trace progress"></progress>
                     </div>
 
                     <div class="stepper-stage" id="da-stepper-stage"></div>
+                </div>
+
+                <div class="da-chart-grid" aria-label="Detection charts">
+                    <section class="panel da-chart-panel" aria-labelledby="da-work-title">
+                        <header class="panel-header">
+                            <div>
+                                <h2 class="panel-title" id="da-work-title">Resource availability</h2>
+                                <p class="panel-subtitle">Work vector across detection steps</p>
+                            </div>
+                            <label class="da-resource-label" hidden>Resource
+                                <select id="da-chart-resource"></select>
+                            </label>
+                        </header>
+                        <div id="da-work-chart"></div>
+                    </section>
+                    <section class="panel da-chart-panel" aria-labelledby="da-outcomes-title">
+                        <header class="panel-header">
+                            <div>
+                                <h2 class="panel-title" id="da-outcomes-title">Process outcomes</h2>
+                                <p class="panel-subtitle">Final result of this detection pass</p>
+                            </div>
+                        </header>
+                        <div id="da-outcomes-chart"></div>
+                    </section>
                 </div>
 
                 <!-- Vectors & Matrices Grid -->
@@ -1185,9 +1212,9 @@
 <div id="print-report-root" class="print-only"></div>
 
 <script src="/static/js/state.js?v=2.7"></script>
-<script src="/static/js/rag.js?v=2.9"></script>
+<script src="/static/js/rag.js?v=2.12"></script>
 <script src="/static/js/learning_data.js?v=2.7"></script>
 <script src="/static/js/overview.js?v=2.9"></script>
-<script src="/static/js/app.js?v=2.8"></script>
+<script src="/static/js/app.js?v=2.11"></script>
 </body>
 </html>

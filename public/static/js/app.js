@@ -890,7 +890,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (daAutoTimer) {
             clearInterval(daAutoTimer);
             daAutoTimer = null;
-            $("da-step-play").innerHTML = `<i data-lucide="play"></i><span>Auto-Step</span>`;
+            $("da-step-play").innerHTML = `<i data-lucide="play"></i><span>Auto-play</span>`;
             refreshIcons();
         }
     }
@@ -950,14 +950,153 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 1250);
     });
 
+    const resourceChartSelect = $("da-chart-resource");
+    resourceChartSelect.addEventListener("change", () => renderDetectionWorkChart(state.lastDetection));
+
+    function renderDetectionWorkChart(detection) {
+        const canvas = $("da-work-chart");
+        const resources = detection?.resource_names || [];
+        const iterations = detection?.iterations || [];
+        const { options, value: previousResource } = resourceChartSelect;
+        if (options.length !== resources.length || resources.some((name, i) => options[i].value !== name)) {
+            resourceChartSelect.replaceChildren(...resources.map(name => new Option(name, name)));
+            if (resources.includes(previousResource)) resourceChartSelect.value = previousResource;
+        }
+        resourceChartSelect.parentElement.hidden = !resources.length || !iterations.length;
+        if (!resources.length || !iterations.length) {
+            canvas.innerHTML = '<p class="empty-placeholder">Add resources and run detection to chart their availability.</p>';
+            return;
+        }
+
+        const resource = resourceChartSelect.value;
+        const values = iterations.map(step => step.work_after[resource]);
+        const max = values.reduce((highest, value) => Math.max(highest, value), 0);
+        const tickSize = Math.max(1, Math.ceil(max / 3));
+        const x = index => 46 + index * 448 / Math.max(1, values.length - 1);
+        const y = units => 143 - 122 * units / (tickSize * 3);
+        const selected = Math.min(daStepIndex, values.length - 1);
+        const trace = values.map((units, index) =>
+            index ? `H ${x(index)} V ${y(units)}` : `M ${x(index)} ${y(units)}`).join(" ");
+        const grid = [0, 1, 2, 3].map(tick => {
+            const units = tick * tickSize;
+            return `<line x1="46" x2="494" y1="${y(units)}" y2="${y(units)}"/>
+                <text x="37" y="${y(units)}" text-anchor="end" dominant-baseline="middle">${units}</text>`;
+        }).join("");
+        const last = values.length - 1;
+        const ticks = new Set([0, Math.floor(last / 2), last]);
+        const labels = [...ticks].map(i =>
+            `<text x="${x(i)}" y="167" text-anchor="${i === 0 ? "start" : i === last ? "end" : "middle"}">${i + 1}</text>`).join("");
+        canvas.innerHTML = `
+            <div class="da-chart-readout"><strong>${values[selected]}</strong><span>available at step ${selected + 1}</span></div>
+            <svg class="da-work-svg" viewBox="0 0 512 180" role="img" aria-labelledby="da-work-chart-description">
+                <title id="da-work-chart-description">${esc(resource)} availability starts at ${values[0]},
+                    ends at ${values[last]}, and is ${values[selected]} at step ${selected + 1}.</title>
+                <g class="da-chart-gridlines">${grid}${labels}</g>
+                ${last ? `<path class="da-chart-area" d="${trace} V 143 H 46 Z"/>` : ""}
+                <path class="da-chart-trace" d="${trace}"/>
+                <line class="da-chart-cursor" x1="${x(selected)}" x2="${x(selected)}" y1="14" y2="143"/>
+                <circle class="da-chart-point" cx="${x(selected)}" cy="${y(values[selected])}" r="5"/>
+            </svg>
+            <div class="da-chart-caption"><span>Y · Resource instances</span><span>X · Detection step</span></div>`;
+    }
+
+    function renderDetectionOutcomes(detection) {
+        const container = $("da-outcomes-chart");
+        const total = detection?.process_names?.length || 0;
+        if (!total) {
+            container.innerHTML = '<p class="empty-placeholder">Add processes and run detection to see their outcomes.</p>';
+            return;
+        }
+        const blocked = detection.deadlocked_processes.length;
+        const percent = blocked * 100 / total;
+        container.innerHTML = `
+            <div class="da-outcomes">
+                <div class="da-outcomes-ring">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="da-ring-base" cx="60" cy="60" r="50"/>
+                        ${blocked ? `<circle class="da-ring-blocked" cx="60" cy="60" r="50" pathLength="100"
+                            stroke-dasharray="${percent} 100" transform="rotate(-90 60 60)"/>` : ""}
+                    </svg>
+                    <div><strong>${total}</strong><span>Processes</span></div>
+                </div>
+                <dl class="da-chart-legend">
+                    <div><dt>Can complete</dt><dd>${total - blocked}</dd></div>
+                    <div><dt>Deadlocked</dt><dd>${blocked}</dd></div>
+                </dl>
+            </div>`;
+    }
+
+    function renderDetectionStepper(iterations) {
+        const step = iterations[daStepIndex];
+        const total = iterations.length;
+        const position = step ? daStepIndex + 1 : 0;
+        $("da-step-counter").textContent = `Step ${position} / ${total}`;
+        const progress = $("da-step-progress");
+        progress.max = Math.max(1, total);
+        progress.value = position;
+        $("da-step-first").disabled = $("da-step-prev").disabled = position <= 1;
+        $("da-step-last").disabled = $("da-step-next").disabled = position >= total;
+        $("da-step-play").disabled = total < 2;
+
+        const stage = $("da-stepper-stage");
+        if (!step) {
+            stage.innerHTML = '<p class="empty-placeholder">Run detection to generate a step-by-step trace.</p>';
+            return;
+        }
+        const phases = {
+            init: "Initialization", complete: "Process can finish",
+            defer: "Waiting for resources", conclusion: "Final result"
+        };
+        const titles = {
+            init: "Set the starting state",
+            complete: `${step.process} can finish`,
+            defer: `${step.process} must wait`
+        };
+        const title = titles[step.phase] || step.title;
+        const work = Object.entries(step.work_after);
+        const ready = Object.values(step.finish_state).filter(Boolean).length;
+        const remaining = Object.keys(step.finish_state).length - ready;
+        const workMarkup = work.map(([name, after]) => {
+            const before = step.work_before[name];
+            return `<div><dt>${esc(name)}</dt><dd>${before !== after ? `<span>${before} → </span>` : ""}${after}</dd></div>`;
+        }).join("");
+        const comparisons = (step.comparisons || []).map(c => `
+            <li class="${c.satisfied ? "da-check-pass" : "da-check-fail"}">
+                <strong>${esc(c.resource)}</strong>
+                <span>${c.requested} requested · ${c.work} available</span>
+                <b>${c.satisfied ? "Enough" : "Short"}</b>
+            </li>`).join("");
+        stage.innerHTML = `
+            <div class="da-step-heading">
+                <span class="da-step-phase">${esc(phases[step.phase] || step.phase)}${step.pass_number ? ` · Pass ${step.pass_number}` : ""}</span>
+                <h3>${esc(title)}</h3>
+                ${step.phase === "init" ? "<p>Start with the free resource instances. Mark processes that hold nothing as finished for the detection check.</p>" : ""}
+            </div>
+            <div class="da-step-summary">
+                <section>
+                    <h4>Work <span>Available resource instances</span></h4>
+                    ${workMarkup ? `<dl class="da-step-work">${workMarkup}</dl>` : "<p>No resources in this trace.</p>"}
+                </section>
+                <section>
+                    <h4>Finish <span>Processes in this step</span></h4>
+                    <dl class="da-step-finish"><div><dt>Marked finished</dt><dd>${ready}</dd></div>
+                    <div><dt>Still unresolved</dt><dd>${remaining}</dd></div></dl>
+                </section>
+            </div>
+            ${comparisons ? `<ul class="da-step-checks" aria-label="Resource request checks">${comparisons}</ul>` : ""}
+            <details class="da-step-notes"><summary>Read the algorithm’s explanation</summary><p>${esc(step.beginner_explanation)}</p></details>`;
+    }
+
     function renderDeadlockAnalysis() {
         const det = state.lastDetection;
         const banner = $("analysis-verdict-banner");
+        renderDetectionOutcomes(det);
 
         if (!det) {
+            renderDetectionWorkChart(null);
             banner.className = "verdict-banner";
             banner.innerHTML = `<div><div class="verdict-title">AWAITING DETECTION PASS</div><div class="verdict-desc">Click "Execute Detection Pass" to compute formal Work/Finish matrix reduction on the Python backend.</div></div>`;
-            $("da-stepper-stage").innerHTML = `<div class="empty-placeholder">No detection trace generated yet.</div>`;
+            renderDetectionStepper([]);
             $("da-vectors-box").innerHTML = "";
             $("da-finish-box").innerHTML = "";
             $("da-allocation-matrix").innerHTML = "";
@@ -972,6 +1111,7 @@ document.addEventListener("DOMContentLoaded", () => {
             daStepIndex = Math.max(0, iters.length - 1);
         }
         const activeStep = iters[daStepIndex] || null;
+        renderDetectionWorkChart(det);
 
         banner.className = `verdict-banner ${det.deadlock ? "deadlock" : "safe"}`;
         banner.innerHTML = `
@@ -982,22 +1122,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${det.deadlock ? `<button type="button" class="btn btn-gold btn-sm" data-goto="recovery">Open Recovery Center</button>` : `<span class="badge badge-sage">DEADLOCK-FREE</span>`}
         `;
 
-        $("da-step-counter").textContent = `Step ${daStepIndex + 1} / ${Math.max(1, iters.length)}`;
-        if (activeStep) {
-            const cmpHtml = (activeStep.comparisons || []).map(c => `
-                <span class="cmp-chip ${c.satisfied ? "pass" : "fail"}">
-                    ${esc(c.resource)}: Req(${c.requested}) ${c.satisfied ? "≤" : ">"} Work(${c.work})
-                </span>
-            `).join("");
-            $("da-stepper-stage").innerHTML = `
-                <div class="step-card-head">
-                    <div class="step-card-title">${esc(activeStep.title)}</div>
-                    <span class="badge mono">Pass ${activeStep.pass_number} · ${esc(activeStep.phase.toUpperCase())}</span>
-                </div>
-                <div class="step-explanation-box">${esc(activeStep.beginner_explanation)}</div>
-                ${cmpHtml ? `<div class="step-comparisons">${cmpHtml}</div>` : ""}
-            `;
-        }
+        renderDetectionStepper(iters);
 
         const rNames = det.resource_names || [];
         const pNames = det.process_names || [];
