@@ -48,41 +48,41 @@
     function getPalette(isLight) {
         if (isLight) {
             return {
-                canvasBg: "#F3F6FA",
-                nodeText: "#0F172A",
-                procFill: "#FFFFFF",
-                procBorder: "#0284C7",
-                resFill: "#FFFFFF",
-                resBorder: "#0F8A65",
-                waitBorder: "#635BFF",
+                canvasBg: "#F5F8FC",
+                nodeText: "#17243A",
+                procFill: "#E6EFFE",
+                procBorder: "#235DBA",
+                resFill: "#E2F4EE",
+                resBorder: "#087D67",
+                waitBorder: "#694FBE",
                 deadFill: "#FEF2F2",
-                deadBorder: "#DC2626",
-                reqEdge: "#635BFF",
-                allocEdge: "#0F8A65",
-                deadReqEdge: "#DC2626",
-                deadAllocEdge: "#B91C1C",
+                deadBorder: "#B82D4A",
+                reqEdge: "#694FBE",
+                allocEdge: "#087D67",
+                deadReqEdge: "#B82D4A",
+                deadAllocEdge: "#A1233B",
                 edgeLabelText: "#334155",
-                edgeLabelBg: "#FFFFFF",
-                selectedBorder: "#0F172A"
+                edgeLabelBg: "#FDFEFF",
+                selectedBorder: "#17243A"
             };
         }
         return {
-            canvasBg: "#10151C",
-            nodeText: "#EBF0F5",
-            procFill: "#172230",
-            procBorder: "#4EA8DE",
-            resFill: "#162326",
-            resBorder: "#52B788",
-            waitBorder: "#8E84F5",
-            deadFill: "#2A1B20",
-            deadBorder: "#D66868",
-            reqEdge: "#8E84F5",
-            allocEdge: "#52B788",
-            deadReqEdge: "#E07575",
-            deadAllocEdge: "#D66868",
-            edgeLabelText: "#CBD5E1",
-            edgeLabelBg: "#10151C",
-            selectedBorder: "#EBF0F5"
+            canvasBg: "#111A28",
+            nodeText: "#EDF3FC",
+            procFill: "#1D3050",
+            procBorder: "#81AEFF",
+            resFill: "#173530",
+            resBorder: "#51CCAA",
+            waitBorder: "#AF9BFA",
+            deadFill: "#3C2635",
+            deadBorder: "#F38291",
+            reqEdge: "#AF9BFA",
+            allocEdge: "#51CCAA",
+            deadReqEdge: "#FF9DA8",
+            deadAllocEdge: "#F38291",
+            edgeLabelText: "#CED9E9",
+            edgeLabelBg: "#111A28",
+            selectedBorder: "#EDF3FC"
         };
     }
 
@@ -715,6 +715,16 @@
             if (selectionCallback) selectionCallback(data);
         });
         studioCy = createInstance("studio-rag-graph", null);
+        for (const [cy, padding] of [[mainCy, 46], [studioCy, 40]]) {
+            if (!cy) continue;
+            const container = cy.container();
+            new ResizeObserver(([entry]) => {
+                if (!entry.contentRect.width || !entry.contentRect.height) return;
+                cy.resize();
+                if (cy.nodes().length) cy.fit(undefined, padding);
+            }).observe(container);
+        }
+
 
         if (mainCy) {
             mainCy.on("zoom", () => {
@@ -917,7 +927,7 @@
             document.documentElement &&
             document.documentElement.dataset &&
             document.documentElement.dataset.theme === "light";
-        return activeCy.png({ full: true, scale: 2, bg: isLight ? "#F3F6FA" : "#10151C" });
+        return activeCy.png({ full: true, scale: 2, bg: getPalette(isLight).canvasBg });
     }
 
     function exportPNG() {
@@ -1062,6 +1072,7 @@
 
     window.RAGVisualizer = {
         buildElements,
+        getPalette,
         init,
         render,
         refreshVisibleCanvas,

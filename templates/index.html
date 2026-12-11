@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/style.css?v=2.8">
-    <link rel="stylesheet" href="/static/css/overview.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.9">
+    <link rel="stylesheet" href="/static/css/overview.css?v=2.9">
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
@@ -288,10 +288,13 @@
             =========================================================== -->
             <section class="module-view" id="view-rag" data-module="rag">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">BIPARTITE DIRECTED GRAPH</div>
-                        <h1>Resource Allocation Graph Visualizer</h1>
-                        <p class="view-subtitle">Interactive node-link representation of Processes (circles), Resources (chambers), Request edges (P → R), and Allocation edges (R → P).</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="network"></i></span>
+                        <div>
+                            <div class="eyebrow">BIPARTITE DIRECTED GRAPH</div>
+                            <h1>Resource Allocation Graph Visualizer</h1>
+                            <p class="view-subtitle">Interactive node-link representation of Processes (circles), Resources (chambers), Request edges (P → R), and Allocation edges (R → P).</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="rag-export-png-btn">
@@ -402,10 +405,13 @@
             =========================================================== -->
             <section class="module-view" id="view-processes" data-module="processes">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">EXECUTION ENTITIES</div>
-                        <h1>Process Manager</h1>
-                        <p class="view-subtitle">Create, inspect, and manage simulated OS processes, held resource locks, and pending wait queues.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="cpu"></i></span>
+                        <div>
+                            <div class="eyebrow">EXECUTION ENTITIES</div>
+                            <h1>Process Manager</h1>
+                            <p class="view-subtitle">Create, inspect, and manage simulated OS processes, held resource locks, and pending wait queues.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="quick-add-process-btn">
@@ -454,10 +460,13 @@
             =========================================================== -->
             <section class="module-view" id="view-resources" data-module="resources">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">CAPACITY &amp; LOCK POOLS</div>
-                        <h1>Resource Manager</h1>
-                        <p class="view-subtitle">Configure single-instance mutexes and multi-instance hardware/software resource pools with strict conservation bounds.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="layers"></i></span>
+                        <div>
+                            <div class="eyebrow">CAPACITY &amp; LOCK POOLS</div>
+                            <h1>Resource Manager</h1>
+                            <p class="view-subtitle">Configure single-instance mutexes and multi-instance hardware/software resource pools with strict conservation bounds.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="quick-add-resource-btn">
@@ -510,10 +519,13 @@
             =========================================================== -->
             <section class="module-view" id="view-analysis" data-module="analysis">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">MATRIX REDUCTION ENGINE</div>
-                        <h1>Deadlock Analysis Workspace</h1>
-                        <p class="view-subtitle">Formal multi-instance deadlock detection via Available, Allocation, Request, Work, and Finish state reduction.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="scan-search"></i></span>
+                        <div>
+                            <div class="eyebrow">MATRIX REDUCTION ENGINE</div>
+                            <h1>Deadlock Analysis Workspace</h1>
+                            <p class="view-subtitle">Formal multi-instance deadlock detection via Available, Allocation, Request, Work, and Finish state reduction.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-gold" id="analysis-run-btn">
@@ -620,10 +632,13 @@
             =========================================================== -->
             <section class="module-view" id="view-studio" data-module="studio">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">INTERACTIVE WORKBENCH</div>
-                        <h1>Simulation Studio</h1>
-                        <p class="view-subtitle">Build topologies, submit allocations and requests, step through execution states, and record scenarios with full Undo/Redo safety.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
+                        <div>
+                            <div class="eyebrow">INTERACTIVE WORKBENCH</div>
+                            <h1>Simulation Studio</h1>
+                            <p class="view-subtitle">Build topologies, submit allocations and requests, step through execution states, and record scenarios with full Undo/Redo safety.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="studio-save-scenario-btn">
@@ -776,10 +791,13 @@
             =========================================================== -->
             <section class="module-view" id="view-events" data-module="events">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">AUDIT TELEMETRY</div>
-                        <h1>Event Monitor</h1>
-                        <p class="view-subtitle">Complete chronological log of process lifecycle events, allocations, requests, detections, and recovery actions.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="activity"></i></span>
+                        <div>
+                            <div class="eyebrow">AUDIT TELEMETRY</div>
+                            <h1>Event Monitor</h1>
+                            <p class="view-subtitle">Complete chronological log of process lifecycle events, allocations, requests, detections, and recovery actions.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="events-export-json-btn">
@@ -820,10 +838,13 @@
             =========================================================== -->
             <section class="module-view" id="view-recovery" data-module="recovery">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">DEADLOCK RESOLUTION CONSOLE</div>
-                        <h1>Recovery Center</h1>
-                        <p class="view-subtitle">Evaluate minimum-victim process termination and resource preemption strategies with non-destructive before-and-after state comparison.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="life-buoy"></i></span>
+                        <div>
+                            <div class="eyebrow">DEADLOCK RESOLUTION CONSOLE</div>
+                            <h1>Recovery Center</h1>
+                            <p class="view-subtitle">Evaluate minimum-victim process termination and resource preemption strategies with non-destructive before-and-after state comparison.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-gold btn-sm" id="recovery-refresh-btn">
@@ -885,10 +906,13 @@
             =========================================================== -->
             <section class="module-view" id="view-scenarios" data-module="scenarios">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">REUSABLE TOPOLOGIES</div>
-                        <h1>Scenario Library</h1>
-                        <p class="view-subtitle">Load canonical operating systems configurations covering single-instance deadlocks, multi-instance non-deadlock cycles, and resource contention.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="folder-kanban"></i></span>
+                        <div>
+                            <div class="eyebrow">REUSABLE TOPOLOGIES</div>
+                            <h1>Scenario Library</h1>
+                            <p class="view-subtitle">Load canonical operating systems configurations covering single-instance deadlocks, multi-instance non-deadlock cycles, and resource contention.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-gold btn-sm" id="scenarios-save-current-btn">
@@ -914,10 +938,13 @@
             =========================================================== -->
             <section class="module-view" id="view-learning" data-module="learning">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">OPERATING SYSTEMS CURRICULUM</div>
-                        <h1>Learning Center</h1>
-                        <p class="view-subtitle">Rigorous interactive guide to deadlock theory, Coffman's necessary conditions, Resource Allocation Graph semantics, detection algorithms, prevention, and recovery engineering.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="book-open"></i></span>
+                        <div>
+                            <div class="eyebrow">OPERATING SYSTEMS CURRICULUM</div>
+                            <h1>Learning Center</h1>
+                            <p class="view-subtitle">Rigorous interactive guide to deadlock theory, Coffman's necessary conditions, Resource Allocation Graph semantics, detection algorithms, prevention, and recovery engineering.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -932,10 +959,13 @@
             =========================================================== -->
             <section class="module-view" id="view-reports" data-module="reports">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">EXPORT &amp; DOCUMENTATION</div>
-                        <h1>Reports &amp; Analytics</h1>
-                        <p class="view-subtitle">Generate live system state reports, matrix datasets, vector RAG graphics, and formatted PDF/print engineering documentation.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
+                        <div>
+                            <div class="eyebrow">EXPORT &amp; DOCUMENTATION</div>
+                            <h1>Reports &amp; Analytics</h1>
+                            <p class="view-subtitle">Generate live system state reports, matrix datasets, vector RAG graphics, and formatted PDF/print engineering documentation.</p>
+                        </div>
                     </div>
                     <div class="view-header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="report-export-csv-btn">
@@ -1001,10 +1031,13 @@
             =========================================================== -->
             <section class="module-view" id="view-settings" data-module="settings">
                 <div class="view-header">
-                    <div>
-                        <div class="eyebrow">ENVIRONMENT PREFERENCES</div>
-                        <h1>Platform Settings</h1>
-                        <p class="view-subtitle">Configure graph rendering defaults, automatic analysis behavior, and workspace persistence controls.</p>
+                    <div class="view-intro">
+                        <span class="view-emblem" aria-hidden="true"><i data-lucide="settings"></i></span>
+                        <div>
+                            <div class="eyebrow">ENVIRONMENT PREFERENCES</div>
+                            <h1>Platform Settings</h1>
+                            <p class="view-subtitle">Configure graph rendering defaults, automatic analysis behavior, and workspace persistence controls.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -1152,9 +1185,9 @@
 <div id="print-report-root" class="print-only"></div>
 
 <script src="/static/js/state.js?v=2.7"></script>
-<script src="/static/js/rag.js?v=2.8"></script>
+<script src="/static/js/rag.js?v=2.9"></script>
 <script src="/static/js/learning_data.js?v=2.7"></script>
-<script src="/static/js/overview.js"></script>
+<script src="/static/js/overview.js?v=2.9"></script>
 <script src="/static/js/app.js?v=2.8"></script>
 </body>
 </html>

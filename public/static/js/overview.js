@@ -108,7 +108,7 @@ function createOverview({ state, RAG, $, esc }) {
             cy.on("mouseout grab", resetFocus);
             cy.on("tap", e => { if (e.target === cy) resetFocus(); });
         }
-        const light = state.settings.theme === "light";
+        const palette = RAG.getPalette(state.settings.theme === "light");
         for (const el of elements) {
             const d = el.data;
             el.classes = d.edgeKind || d.entityType;
@@ -125,23 +125,23 @@ function createOverview({ state, RAG, $, esc }) {
         cy.style().fromJson([
             { selector: "node", style: {
                 label: "data(short)", "font-family": "Consolas, monospace", "font-weight": 600,
-                "font-size": 15, "text-valign": "center", color: "#f2f7ff",
+                "font-size": 15, "text-valign": "center", color: palette.nodeText,
                 width: n => Math.max(56, n.data("short").length * 9 + 16), height: 56,
-                "background-color": "#173963", "border-color": "#589cff", "border-width": 2,
-                "underlay-shape": "ellipse", "underlay-color": "#589cff", "underlay-opacity": 0.09, "underlay-padding": 6
+                "background-color": palette.procFill, "border-color": palette.procBorder, "border-width": 2,
+                "underlay-shape": "ellipse", "underlay-color": palette.procBorder, "underlay-opacity": 0.09, "underlay-padding": 6
             }},
-            { selector: ".resource", style: { shape: "round-rectangle", "underlay-shape": "roundrectangle", "background-color": "#103e38",
-                "border-color": "#38cfab", "underlay-color": "#38cfab", height: 46 }},
-            { selector: ".blocked", style: { "background-color": "#592735", "border-color": "#ff7889", "underlay-color": "#ff7889" }},
+            { selector: ".resource", style: { shape: "round-rectangle", "underlay-shape": "roundrectangle", "background-color": palette.resFill,
+                "border-color": palette.resBorder, "underlay-color": palette.resBorder, height: 46 }},
+            { selector: ".blocked", style: { "background-color": palette.deadFill, "border-color": palette.deadBorder, "underlay-color": palette.deadBorder }},
             { selector: "edge", style: {
-                ...line(light ? "#128473" : "#42cfad"), width: 2, "curve-style": "bezier",
+                ...line(palette.allocEdge), width: 2, "curve-style": "bezier",
                 "target-arrow-shape": "triangle", "arrow-scale": 1.1, "control-point-step-size": 74,
-                label: "data(badge)", "font-size": 12, color: light ? "#172435" : "#fff",
-                "text-background-color": light ? "#fff" : "#121e2c", "text-background-opacity": 1,
+                label: "data(badge)", "font-size": 12, color: palette.edgeLabelText,
+                "text-background-color": palette.edgeLabelBg, "text-background-opacity": 1,
                 "text-background-padding": 3
             }},
-            { selector: ".request", style: { ...line(light ? "#7357ce" : "#ae96ff"), "line-style": "dashed", "line-dash-pattern": [7, 5] }},
-            { selector: ".critical", style: { ...line(light ? "#d02d49" : "#ff7889"), width: 2.8 }},
+            { selector: ".request", style: { ...line(palette.reqEdge), "line-style": "dashed", "line-dash-pattern": [7, 5] }},
+            { selector: ".critical", style: { ...line(palette.deadBorder), width: 2.8 }},
             { selector: ".muted", style: { opacity: 0.24 }}
         ]).update();
         cy.add(elements);

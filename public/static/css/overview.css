@@ -1,14 +1,14 @@
 /* Overview is a container so the layout follows the collapsible navigation. */
 #view-overview {
     container: dashboard / inline-size;
-    --sheet: #161f2b;
-    --rule: #2a3748;
-    --muted: #a1b1c6;
-    --blue: #669fff;
-    --green: #44d5af;
-    --purple: #b39aff;
-    --red: #ff8493;
-    --pad: 20px;
+    --sheet: var(--charcoal);
+    --rule: var(--border);
+    --muted: var(--text-muted);
+    --blue: var(--accent);
+    --green: var(--sage);
+    --purple: var(--violet);
+    --red: var(--crimson);
+    --pad: var(--panel-pad);
     font-size: 13px;
     color: var(--ivory);
     font-variant-numeric: tabular-nums;
@@ -38,9 +38,9 @@
     & .ov-heading p { margin-top: 5px; }
     & .ov-btn { border: 1px solid var(--border-strong); background: var(--sheet);
         border-radius: 8px; padding: 10px 14px; color: var(--ivory); }
-    & .primary { background: #306deb; border-color: #5289fa; color: white; box-shadow: inset 0 1px #ffffff21; }
+    & .primary { background: var(--accent); border-color: var(--accent); color: var(--btn-primary-fg); box-shadow: inset 0 1px #ffffff21; }
     & .ov-btn:hover { background: var(--slate-hover); }
-    & .primary:hover { background: #245ed3; }
+    & .primary:hover { background: var(--accent-hover); }
     & .ov-link { color: var(--muted); background: none; border: none; padding: 6px 0; }
     & .ov-link:hover { color: var(--blue); }
     & :is(#ov-state,.ov-breakdown span,.ov-summary span,#ov-key span) {
@@ -52,7 +52,7 @@
     & #ov-state { font-size: 11px; font-weight: 600; padding: 4px 9px;
         color: var(--tone); border-radius: 20px; background: color-mix(in srgb,var(--tone) 10%,transparent); }
     & :is(.ov-panel,.ov-metrics) {
-        border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet);
+        border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--sheet);
         box-shadow: 0 5px 16px #050c1412; min-width: 0; overflow: hidden;
     }
     & .ov-metrics { display: grid; grid-template-columns: repeat(4,1fr); margin-bottom: 18px;
@@ -74,7 +74,7 @@
     & #ov-result { color: var(--tone); font-weight: 600; }
     & #ov-detail { margin-top: 3px; }
     & .ov-stage { flex: 1; display: flex; flex-direction: column; position: relative;
-        background: radial-gradient(circle,#7396c126 1px,transparent 1.3px) center / 19px 19px,
+        background: radial-gradient(circle,var(--dot-grid) 1px,transparent 1.3px) center / 19px 19px,
             radial-gradient(ellipse at center,#3874d010,transparent 75%),var(--obsidian); }
     & #ov-graph { position: relative; flex: 1; min-height: clamp(270px,24vw,390px); }
     & .ov-graph-tip {
@@ -142,10 +142,6 @@
     & time { white-space: nowrap; margin-left: auto; color: var(--muted); font: 11px var(--font-mono); }
 }
 
-[data-theme="light"] #view-overview {
-    --sheet: white; --rule: var(--border); --muted: #53657a;
-    --green: #0c9176; --blue: #306deb; --red: #c02c46; --purple: #7651cf;
-}
 @container dashboard (max-width: 890px) {
     #view-overview .ov-metric { flex-direction: column; gap: 6px; padding: 0 12px; }
     #view-overview .ov-grid { grid-template-columns: 1fr; }
@@ -169,21 +165,6 @@
     #view-overview, #view-overview * { transition: none; animation: none; }
 }
 
-/* Keep the existing toolbar controls within the Overview viewport. */
-@media (max-width: 720px) {
-    .workspace-wrapper:has(#view-overview.active) .topbar {
-        flex-wrap: wrap;
-        height: auto;
-        padding: 8px 12px;
-        gap: 6px;
-    }
-    .workspace-wrapper:has(#view-overview.active) .breadcrumb > :not(.breadcrumb-current) { display: none; }
-    .workspace-wrapper:has(#view-overview.active) .topbar-right {
-        flex-wrap: wrap;
-        width: 100%;
-        gap: 6px;
-    }
-}
 @container dashboard (max-width: 310px) {
     #view-overview .ov-metric { padding: 0 8px; }
     #view-overview .ov-metric small { font-size: 10px; }
