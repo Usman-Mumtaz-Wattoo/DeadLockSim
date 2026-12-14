@@ -39,3 +39,12 @@ python -m unittest discover -s tests -v
 python app.py
 ```
 Then open **http://127.0.0.1:5000** in your browser.
+
+If port `5000` is already in use, start the app on another port:
+
+```powershell
+$env:PORT = "5050"
+python app.py
+```
+
+Then open **http://127.0.0.1:5050** in your browser.

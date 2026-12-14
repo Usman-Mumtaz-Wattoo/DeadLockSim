@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/style.css?v=2.12">
-    <link rel="stylesheet" href="/static/css/overview.css?v=2.12">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.13">
+    <link rel="stylesheet" href="/static/css/overview.css?v=2.13">
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
@@ -590,7 +590,7 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div>
-                                <h2 class="panel-title">System Resource Vectors</h2>
+                                <h2 class="panel-title matrix-panel-title"><i data-lucide="grid-3x3"></i><span>System Resource Vectors</span></h2>
                                 <p class="panel-subtitle">Total capacity, initial Available, and live Work vector at selected step</p>
                             </div>
                         </div>
@@ -600,7 +600,7 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div>
-                                <h2 class="panel-title">Finish Vector &amp; Process Classification</h2>
+                                <h2 class="panel-title matrix-panel-title"><i data-lucide="list-checks"></i><span>Finish Vector &amp; Process Classification</span></h2>
                                 <p class="panel-subtitle">Completion capability at selected step vs. final outcome</p>
                             </div>
                         </div>
@@ -612,8 +612,8 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div>
-                                <h2 class="panel-title">Allocation Matrix (C)</h2>
-                                <p class="panel-subtitle">Resource instances currently held by each process</p>
+                                <h2 class="panel-title matrix-panel-title"><i data-lucide="grid-3x3"></i><span>Allocation Matrix (C)</span></h2>
+                                <p class="panel-subtitle">Instances currently held (R → P)</p>
                             </div>
                         </div>
                         <div id="da-allocation-matrix" class="matrix-scroll"></div>
@@ -622,8 +622,8 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div>
-                                <h2 class="panel-title">Request Matrix (R)</h2>
-                                <p class="panel-subtitle">Additional instances currently awaited by each process</p>
+                                <h2 class="panel-title matrix-panel-title"><i data-lucide="grid-3x3"></i><span>Request Matrix (R)</span></h2>
+                                <p class="panel-subtitle">Additional instances awaited (P → R)</p>
                             </div>
                         </div>
                         <div id="da-request-matrix" class="matrix-scroll"></div>
@@ -1211,10 +1211,10 @@
 <!-- Printable Report Container (Visible on Print / PDF Generation) -->
 <div id="print-report-root" class="print-only"></div>
 
-<script src="/static/js/state.js?v=2.7"></script>
-<script src="/static/js/rag.js?v=2.12"></script>
-<script src="/static/js/learning_data.js?v=2.7"></script>
-<script src="/static/js/overview.js?v=2.9"></script>
-<script src="/static/js/app.js?v=2.11"></script>
+<script src="/static/js/state.js?v=2.13"></script>
+<script src="/static/js/rag.js?v=2.13"></script>
+<script src="/static/js/learning_data.js?v=2.13"></script>
+<script src="/static/js/overview.js?v=2.13"></script>
+<script src="/static/js/app.js?v=2.13"></script>
 </body>
 </html>

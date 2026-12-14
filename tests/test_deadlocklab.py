@@ -401,6 +401,8 @@ class TestFrontendDOMAndThemeIntegrity(unittest.TestCase):
             self.assertIn('[data-theme="light"]', css_text)
             self.assertIn(".rag-motion-svg", css_text)
             self.assertIn(".rag-canvas-panel.is-fullscreen", css_text)
+            self.assertIn(".matrix-table td.matrix-cell.is-nonzero", css_text)
+            self.assertIn(".matrix-table td.matrix-cell.is-zero", css_text)
 
         js_combined = ""
         for path in [

@@ -1131,6 +1131,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const highlightedProcess = activeStep?.process || null;
         const deadSet = new Set(det.deadlocked_processes || []);
 
+        const renderMatrixCell = rawVal => {
+            const num = Number(rawVal ?? 0);
+            const cls = num > 0
+                ? (num > 1 ? "matrix-cell is-nonzero is-multi" : "matrix-cell is-nonzero")
+                : "matrix-cell is-zero";
+            return `<td class="${cls}">${num}</td>`;
+        };
+
         if (rNames.length === 0) {
             $("da-vectors-box").innerHTML = `<div class="empty-placeholder">Zero resources configured.</div>`;
         } else {
@@ -1140,10 +1148,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         <tr><th>Vector</th>${rNames.map(r => `<th>${esc(r)}</th>`).join("")}</tr>
                     </thead>
                     <tbody>
-                        <tr><td class="row-label">Total (E)</td>${rNames.map(r => `<td>${det.total_resources[r]}</td>`).join("")}</tr>
-                        <tr><td class="row-label">Initial Available (A)</td>${rNames.map(r => `<td>${det.available[r]}</td>`).join("")}</tr>
-                        <tr class="active-step-row"><td class="row-label">Work (Step ${daStepIndex + 1})</td>${rNames.map(r => `<td>${stepWork[r]}</td>`).join("")}</tr>
-                        <tr><td class="row-label">Final Work</td>${rNames.map(r => `<td>${det.final_work[r]}</td>`).join("")}</tr>
+                        <tr><td class="row-label">Total (E)</td>${rNames.map(r => renderMatrixCell(det.total_resources[r])).join("")}</tr>
+                        <tr><td class="row-label">Initial Available (A)</td>${rNames.map(r => renderMatrixCell(det.available[r])).join("")}</tr>
+                        <tr class="active-step-row"><td class="row-label">Work (Step ${daStepIndex + 1})</td>${rNames.map(r => renderMatrixCell(stepWork[r])).join("")}</tr>
+                        <tr><td class="row-label">Final Work</td>${rNames.map(r => renderMatrixCell(det.final_work[r])).join("")}</tr>
                     </tbody>
                 </table>
             `;
@@ -1184,7 +1192,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${pNames.map(p => `
                             <tr class="${p === highlightedProcess ? "active-step-row" : ""} ${deadSet.has(p) ? "deadlocked-row" : ""}">
                                 <td class="row-label">${esc(p)}</td>
-                                ${rNames.map(r => `<td>${matrixObj[p]?.[r] ?? 0}</td>`).join("")}
+                                ${rNames.map(r => renderMatrixCell(matrixObj[p]?.[r] ?? 0)).join("")}
                             </tr>
                         `).join("")}
                     </tbody>
@@ -2133,6 +2141,21 @@ document.addEventListener("DOMContentLoaded", () => {
             const m = rep.metrics;
             const det = rep.detection;
 
+            const rNames = det.resource_names || [];
+            const pNames = det.process_names || [];
+            const deadSet = new Set(det.deadlocked_processes || []);
+            const fmtCell = rawVal => {
+                const n = Number(rawVal ?? 0);
+                const cls = n > 0 ? (n > 1 ? "matrix-cell is-nonzero is-multi" : "matrix-cell is-nonzero") : "matrix-cell is-zero";
+                return `<td class="${cls}">${n}</td>`;
+            };
+            const buildReportMatrix = matrixObj => (!pNames.length || !rNames.length)
+                ? `<div class="empty-placeholder">No matrix entities configured.</div>`
+                : `<div class="matrix-scroll"><table class="matrix-table">
+                    <thead><tr><th>Process</th>${rNames.map(r => `<th>${esc(r)}</th>`).join("")}</tr></thead>
+                    <tbody>${pNames.map(p => `<tr class="${deadSet.has(p) ? "deadlocked-row" : ""}"><td class="row-label">${esc(p)}</td>${rNames.map(r => fmtCell(matrixObj[p]?.[r] ?? 0)).join("")}</tr>`).join("")}</tbody>
+                </table></div>`;
+
             box.innerHTML = `
                 <div class="panel-header">
                     <div>
@@ -2163,11 +2186,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
 
+                ${pNames.length && rNames.length ? `
+                <div class="grid-two-col" style="margin-bottom:16px;">
+                    <div>
+                        <div class="inspector-section-title">Allocation Matrix (C) — Held (R → P)</div>
+                        ${buildReportMatrix(det.allocation_matrix || {})}
+                    </div>
+                    <div>
+                        <div class="inspector-section-title">Request Matrix (R) — Awaited (P → R)</div>
+                        ${buildReportMatrix(det.request_matrix || {})}
+                    </div>
+                </div>` : ""}
+
                 <div class="inspector-section-title">Detection Algorithm Trace</div>
                 <ol style="padding-left:20px;font-size:12.5px;color:var(--ivory-soft);line-height:1.65;">
                     ${(det.steps || []).map(st => `<li>${esc(st)}</li>`).join("")}
                 </ol>
             `;
+            refreshIcons();
         } catch (err) {
             box.innerHTML = `<div class="empty-placeholder">Unable to compile report: ${esc(err.message)}</div>`;
         }
@@ -2215,8 +2251,14 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${pNames.map(p => `
                                 <tr>
                                     <td><strong>${esc(p)}</strong></td>
-                                    ${rNames.map(r => `<td>${det.allocation_matrix[p][r]}</td>`).join("")}
-                                    ${rNames.map(r => `<td>${det.request_matrix[p][r]}</td>`).join("")}
+                                    ${rNames.map(r => {
+                                        const v = Number(det.allocation_matrix[p][r] ?? 0);
+                                        return `<td class="matrix-cell ${v > 0 ? "is-nonzero" : "is-zero"}">${v}</td>`;
+                                    }).join("")}
+                                    ${rNames.map(r => {
+                                        const v = Number(det.request_matrix[p][r] ?? 0);
+                                        return `<td class="matrix-cell ${v > 0 ? "is-nonzero" : "is-zero"}">${v}</td>`;
+                                    }).join("")}
                                     <td>${det.final_finish[p] ? "Complete" : "Deadlocked"}</td>
                                 </tr>
                             `).join("")}
